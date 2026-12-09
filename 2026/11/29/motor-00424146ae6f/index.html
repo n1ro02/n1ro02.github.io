@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： 连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？ 上期完成情况未知。 先回顾上期自测：\(K_p=2\,\mathrm{V/A}\)、\(R_s=0.5\,\Omega\) 时，只用 P，要让实际电流稳定在 "><meta name="theme-color" content="#f9fafb"><title>连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/29/motor-00424146ae6f/"><meta property="og:title" content="连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： 连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？ 上期完成情况未知。 先回顾上期自测：\(K_p=2\,\mathrm{V/A}\)、\(R_s=0.5\,\Omega\) 时，只用 P，要让实际电流稳定在 "><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/29/motor-00424146ae6f/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？</h1><p class="article-meta"><time datetime="2026-11-29">2026-11-29</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>连续 PI 电流环整定——怎样把“希望电流多快到位”换算成 \(K_p\) 和 \(K_i\)？</strong></p>
+<p><strong>上期完成情况未知。</strong> 先回顾上期自测：\(K_p=2\,\mathrm{V/A}\)、\(R_s=0.5\,\Omega\) 时，只用 P，要让实际电流稳定在 \(2\,\mathrm A\)，目标须设为 \(2.5\,\mathrm A\)。如果电阻升高而目标保持不变，实际电流会下降。加上积分后，只要闭环稳定、可用电压足够，积分就能调整到维持目标电流所需的电压。熟悉这一点后，可以继续下面的整定推导。</p>
+<p><strong>从响应速度反推增益</strong></p>
+<p>沿用转子静止的 q 轴模型。电流正方向按此前的 +q 约定，误差取 \(e=i_q^*-i_q\)。假设电阻、电感恒定，采用连续控制，并忽略采样延迟和电压限幅：</p>
+<p>\[
+L_q\dot i_q+R_s i_q=v_q,\qquad
+v_q=K_p e+u_I,\qquad \dot u_I=K_i e.
+\]</p>
+<p>设参考值阶跃后的目标是让电流按一阶响应跟踪，期望时间常数为 \(\tau_c\)。这相当于要求电流的变化率与剩余误差成正比：</p>
+<p>\[
+\dot i_q=\frac{i_q^*-i_q}{\tau_c}=\frac{e}{\tau_c}.
+\]</p>
+<p>代回电机方程，需要的电压是：</p>
+<p>\[
+v_q=\underbrace{\frac{L_q}{\tau_c}e}_{\text{使电流按期望速度变化}}
++\underbrace{R_s i_q}_{\text{补足电阻压降}}.
+\]</p>
+<p>因此取 \(K_p=L_q/\tau_c\)，并让积分项跟上 \(R_s i_q\)。沿着期望响应，电阻压降以 \(R_s\dot i_q=(R_s/\tau_c)e\) 的速度变化。对照 \(\dot u_I=K_i e\)，得到：</p>
+<p>\[
+\boxed{K_p=\frac{L_q}{\tau_c},\qquad K_i=\frac{R_s}{\tau_c}}.
+\]</p>
+<p>这里 \(L_q\) 用 H，\(R_s\) 用 \(\Omega\)，\(\tau_c\) 用 s。若从零电流、零积分开始，两个电压项的初值也吻合，理想模型就会按这条一阶响应跟踪。此时闭环 −3 dB 带宽为 \(\omega_c=1/\tau_c\)（rad/s），换算成 Hz 是 \(f_c=1/(2\pi\tau_c)\)。</p>
+<p><strong>小练习</strong></p>
+<p>教学示例沿用 \(R_s=0.5\,\Omega\)、\(L_q=2\,\mathrm{mH}\)。目标电流从零跳到 \(2\,\mathrm A\)，希望在 \(2\,\mathrm{ms}\) 时达到目标的约 \(63.2\%\)。求 \(K_p\)、\(K_i\) 和阶跃刚发生时的电压指令。先手算，再看解析。</p>
+<p><strong>参考解析。</strong> 一阶响应在一个时间常数时达到终值的 \(1-e^{-1}\approx63.2\%\)，所以 \(\tau_c=0.002\,\mathrm s\)。</p>
+<p>\[
+K_p=\frac{0.002}{0.002}=\boxed{1\,\mathrm{V/A}},\qquad
+K_i=\frac{0.5}{0.002}=\boxed{250\,\mathrm{V/(A\cdot s)}}.
+\]</p>
+<p>刚给目标时，误差为 \(2\,\mathrm A\)、积分输出为零，因此 \(v_q(0^+)=1\times2=\boxed{2\,\mathrm V}\)。</p>
+<p>验算初始斜率：电机方程给出 \(2\,\mathrm V/0.002\,\mathrm H=1000\,\mathrm{A/s}\)，与期望模型的 \(2\,\mathrm A/0.002\,\mathrm s\) 一致。最终电流到达 \(2\,\mathrm A\) 时，比例项归零，积分项维持 \(R_s i_q=1\,\mathrm V\)。</p>
+<p>常见错误：</p>
+<ul>
+<li><strong>把 \(2\,\mathrm{ms}\) 直接代成 2。</strong> 公式用秒，增益会相差 1000 倍。</li>
+<li><strong>把一个时间常数当成电流已经到位。</strong> 到 \(\tau_c\) 时仍剩约 \(36.8\%\) 的误差。</li>
+<li><strong>把理论响应速度直接当成实机结果。</strong> 缩短 \(\tau_c\) 会提高初始电压需求。母线限幅、采样和 PWM 延迟都会影响实测响应。</li>
+</ul>
+<p>在 FOC 调试中，可以同时记录目标电流、实际电流和 q 轴电压指令。如果电压已触及限幅，实测上升时间就不能直接用来验证这套连续整定公式。</p>
+<p><strong>最后自测：</strong>把 \(\tau_c\) 从 \(2\,\mathrm{ms}\) 缩到 \(1\,\mathrm{ms}\)，两项增益和初始电压各怎么变？如果逆变器在这个工况最多只能给出 \(3\,\mathrm V\) 的 q 轴电压，刚起步时还跟得上理想斜率吗？</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/29/math-3890985f69e7/">较新：11 月 29 日｜考研数学一短练：中值定理与辅助函数</a><br><a href="/2026/11/29/psychology-a0c4837ad9e4/">较早：心理学第11期｜拒绝敏感性：为什么有些人对他人的冷淡格外敏感？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 4 日｜今日短练：二重积分对称性与换元综合 共 3 道自编题，建议用时 22 分钟 。先复习昨天的极坐标，再学习利用对称性和线性换元简化积分。 先做题 1．间隔复习：圆环上的极坐标积分｜5 分钟 设 \[ D=\{(x,y):1\le x^2+y^2\le4"><meta name="theme-color" content="#f9fafb"><title>11 月 4 日｜今日短练：二重积分对称性与换元综合 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/04/math-2f58eea45040/"><meta property="og:title" content="11 月 4 日｜今日短练：二重积分对称性与换元综合 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 4 日｜今日短练：二重积分对称性与换元综合 共 3 道自编题，建议用时 22 分钟 。先复习昨天的极坐标，再学习利用对称性和线性换元简化积分。 先做题 1．间隔复习：圆环上的极坐标积分｜5 分钟 设 \[ D=\{(x,y):1\le x^2+y^2\le4"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/04/math-2f58eea45040/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 4 日｜今日短练：二重积分对称性与换元综合</h1><p class="article-meta"><time datetime="2026-11-04">2026-11-04</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 4 日｜今日短练：二重积分对称性与换元综合</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。先复习昨天的极坐标，再学习利用对称性和线性换元简化积分。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：圆环上的极坐标积分｜5 分钟</strong></p>
+<p>设
+\[
+D=\{(x,y):1\le x^2+y^2\le4\}.
+\]
+计算
+\[
+\iint_D\frac1{x^2+y^2}\,dA.
+\]</p>
+<p><strong>2．基本概念：对称区域上的积分｜7 分钟</strong></p>
+<p>设 \(D=\{(x,y):x^2+y^2\le1\}\)，计算
+\[
+I=\iint_D\left(xe^{y^2}+x^2\right)dA.
+\]
+要求说明每次使用对称性的依据。</p>
+<p><strong>3．典型题型：线性换元与雅可比｜10 分钟</strong></p>
+<p>设
+\[
+D=\{(x,y):0\le x+y\le2,\ 0\le x-y\le1\}.
+\]
+利用换元 \(u=x+y,\ v=x-y\)，计算
+\[
+J=\iint_D(x+y)e^{x-y}\,dA.
+\]</p>
+<hr />
+<p><strong>请先独立作答，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>令 \(x=r\cos\theta,\ y=r\sin\theta\)。圆环对应
+\[
+1\le r\le2,\qquad 0\le\theta\le2\pi.
+\]
+注意半径范围来自 \(1\le r^2\le4\)。</p>
+<p>由 \(dA=r\,dr\,d\theta\)，
+\[
+\begin{aligned}
+\iint_D\frac1{x^2+y^2}\,dA
+&amp;=\int_0^{2\pi}d\theta\int_1^2\frac1{r^2}r\,dr\\
+&amp;=2\pi[\ln r]_1^2
+=\boxed{2\pi\ln2}.
+\end{aligned}
+\]</p>
+<p><strong>关键公式与条件：</strong>
+\[
+x^2+y^2=r^2,\qquad dA=r\,dr\,d\theta.
+\]
+本题区域不含原点，被积函数在圆环上连续，是正常二重积分。</p>
+<p><strong>常见错误：</strong>把半径上限写成 \(4\)；或漏乘面积元中的 \(r\)。</p>
+<p><strong>自查：</strong>换元后的径向被积函数是否为 \(1/r\)，而不是 \(1/r^2\)？</p>
+<p><strong>第 2 题</strong></p>
+<p>先拆成两项：
+\[
+I=\iint_Dxe^{y^2}\,dA+\iint_Dx^2\,dA.
+\]</p>
+<p>圆盘关于 \(y\) 轴对称，且
+\[
+(-x)e^{y^2}=-xe^{y^2}.
+\]
+因此第一项关于 \(x\) 为奇函数，积分为零：
+\[
+\iint_Dxe^{y^2}\,dA=0.
+\]</p>
+<p>圆盘在交换 \(x,y\) 后不变，所以
+\[
+\iint_Dx^2\,dA=\iint_Dy^2\,dA.
+\]
+两式相加得
+\[
+2\iint_Dx^2\,dA=\iint_D(x^2+y^2)\,dA.
+\]
+右侧用极坐标计算：
+\[
+\int_0^{2\pi}d\theta\int_0^1r^3\,dr=\frac\pi2.
+\]
+故
+\[
+\boxed{I=\frac\pi4}.
+\]</p>
+<p><strong>关键方法与条件：</strong>对称简化必须同时检查：</p>
+<ul>
+<li>区域在所用变换下保持不变；</li>
+<li>被积函数在变换后具有相应的奇偶性或交换关系。</li>
+</ul>
+<p><strong>常见错误：</strong>只看到表达式中有 \(x\)，就断言积分为零；或未经区域检查便认为 \(\iint_Dx^2\,dA=\iint_Dy^2\,dA\)。</p>
+<p><strong>自查：</strong>你能分别说出第一项使用的是“轴对称”，第二项使用的是“交换变量对称”吗？</p>
+<p><strong>第 3 题</strong></p>
+<p>由
+\[
+u=x+y,\qquad v=x-y,
+\]
+反解得
+\[
+x=\frac{u+v}{2},\qquad y=\frac{u-v}{2}.
+\]
+区域直接变成矩形：
+\[
+D&#x27;=\{(u,v):0\le u\le2,\ 0\le v\le1\}.
+\]</p>
+<p>计算反变换的雅可比：
+\[
+\frac{\partial(x,y)}{\partial(u,v)}
+=
+\begin{vmatrix}
+\frac12&amp;\frac12\\
+\frac12&amp;-\frac12
+\end{vmatrix}
+=-\frac12.
+\]
+面积元取绝对值，因此
+\[
+dA=\frac12\,du\,dv.
+\]</p>
+<p>同时，被积函数变为
+\[
+(x+y)e^{x-y}=ue^v.
+\]
+所以
+\[
+\begin{aligned}
+J
+&amp;=\frac12\int_0^2du\int_0^1ue^v\,dv\\
+&amp;=\frac12\left(\int_0^2u\,du\right)
+\left(\int_0^1e^v\,dv\right)\\
+&amp;=\frac12\cdot2\cdot(e-1)
+=\boxed{e-1}.
+\end{aligned}
+\]</p>
+<p><strong>关键公式与条件：</strong>对满足通常换元条件的一一可微变换，
+\[
+dx\,dy=
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.
+\]
+本题线性变换的行列式非零，因此可逆。矩形区域上，被积函数若能写成 \(a(u)b(v)\)，可以将积分分离为两个一元积分的乘积。</p>
+<p><strong>常见错误：</strong>算出正变换的雅可比绝对值 \(2\)，直接当作面积元系数；正确系数是反变换的雅可比绝对值 \(1/2\)。</p>
+<p><strong>自查：</strong>令被积函数为 \(1\)，换元后原区域面积应为
+\[
+\frac12\times2\times1=1.
+\]
+你的面积元是否能得到这个结果？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，分别写出极坐标和线性换元的面积元；再口述“使用积分对称性前必须检查的两个条件”。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/05/math-26a34b0bd21e/">较新：11 月 5 日｜今日短练：积分复习与一阶微分方程入门</a><br><a href="/2026/11/03/math-c8f0b0a39926/">较早：11 月 3 日｜今日短练：二重积分复习与极坐标换元</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

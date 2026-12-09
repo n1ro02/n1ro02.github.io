@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数 共 3 道自编题，建议用时 21 分钟 。第 1 题间隔复习收敛区间；后两题练习一个常见考点：低阶项抵消后，如何判断该展开到几阶。 先做题 1．间隔复习：端点的敛散性｜5 分钟 求幂级数 \[ \sum_"><meta name="theme-color" content="#f9fafb"><title>11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/15/math-380f1798752a/"><meta property="og:title" content="11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数 共 3 道自编题，建议用时 21 分钟 。第 1 题间隔复习收敛区间；后两题练习一个常见考点：低阶项抵消后，如何判断该展开到几阶。 先做题 1．间隔复习：端点的敛散性｜5 分钟 求幂级数 \[ \sum_"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/15/math-380f1798752a/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数</h1><p class="article-meta"><time datetime="2026-11-15">2026-11-15</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数</strong></p>
+<p>共 3 道自编题，建议用时 <strong>21 分钟</strong>。第 1 题间隔复习收敛区间；后两题练习一个常见考点：低阶项抵消后，如何判断该展开到几阶。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：端点的敛散性｜5 分钟</strong></p>
+<p>求幂级数
+\[
+\sum_{n=1}^{\infty}\frac{(2x-1)^n}{n^2}
+\]
+的收敛中心、收敛半径和收敛区间，并说明两个端点是否绝对收敛。</p>
+<p><strong>2．基本计算：展开到第一个非零项｜6 分钟</strong></p>
+<p>用泰勒展开计算
+\[
+\lim_{x\to0}\frac{\arctan x-x+\frac{x^3}{3}}{x^5}.
+\]</p>
+<p><strong>3．典型题型：复合函数的展开与参数确定｜10 分钟</strong></p>
+<p>求实数 \(a,b\)，使
+\[
+\lim_{x\to0}
+\frac{\ln(1+\sin x)-x-ax^2-bx^3}{x^3}=0.
+\]
+说明 \(a,b\) 为什么是唯一的。</p>
+<hr />
+<p><strong>请先独立作答，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>令 \(q=2x-1\)。当 \(q\ne0\) 时，相邻两项绝对值之比为
+\[
+|q|\frac{n^2}{(n+1)^2}\longrightarrow |q|.
+\]
+因此 \(|q|&lt;1\) 时绝对收敛，\(|q|&gt;1\) 时发散；\(q=0\) 时各项都为零。将 \(|2x-1|&lt;1\) 写成
+\[
+\left|x-\frac12\right|&lt;\frac12,
+\]
+可知收敛中心和收敛半径均为 \(\tfrac12\)。</p>
+<p>再分别代入 \(x=0,1\)，得到 \(\sum(-1)^n/n^2\) 和 \(\sum1/n^2\)。两者取绝对值后都是收敛的 \(p\) 级数，所以<strong>两个端点都绝对收敛，收敛区间为 \(\boxed{[0,1]}\)</strong>。</p>
+<p><strong>关键条件：</strong>比值极限等于 \(1\) 时，比值判别法没有结论，端点要单独代入。<br />
+<strong>常见错误与自查：</strong>把 \(q\) 的收敛半径 \(1\) 直接当成 \(x\) 的收敛半径。检查：两个端点到中心 \(\tfrac12\) 的距离是否都等于你求出的半径？</p>
+<p><strong>第 2 题</strong></p>
+<p>调用前面练过的反正切展开。当 \(x\to0\) 时，
+\[
+\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}+o(x^5).
+\]
+代入后，一阶项和三阶项恰好抵消，因此
+\[
+\frac{\arctan x-x+x^3/3}{x^5}
+=\frac15+o(1)\longrightarrow\boxed{\frac15}.
+\]</p>
+<p><strong>关键公式与条件：</strong>在 \(|x|&lt;1\) 内，\(\arctan x=\sum_{n=0}^{\infty}(-1)^nx^{2n+1}/(2n+1)\)。本题分母是 \(x^5\)，展开到五阶并带上 \(o(x^5)\) 就足够。<br />
+<strong>常见错误与自查：</strong>只展开到三阶，抵消后误判极限为零。默写前三个非零项，检查幂次是否为 \(1,3,5\)，符号是否为 \(+,-,+\)。</p>
+<p><strong>第 3 题</strong></p>
+<p>先展开外层函数：
+\[
+\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}+o(u^3),\qquad u\to0.
+\]
+取 \(u=\sin x=x-\frac{x^3}{6}+o(x^3)\)。计算到三阶时，
+\[
+u^2=x^2+o(x^3),\qquad u^3=x^3+o(x^3).
+\]
+由于 \(\sin x/x\to1\)，外层余项 \(o(u^3)\) 代入后仍是 \(o(x^3)\)。于是
+\[
+\ln(1+\sin x)
+=x-\frac{x^2}{2}
++\left(-\frac16+\frac13\right)x^3+o(x^3)
+=x-\frac{x^2}{2}+\frac{x^3}{6}+o(x^3).
+\]
+原商因此等于
+\[
+\frac{-\frac12-a}{x}+\left(\frac16-b\right)+o(1).
+\]
+要让极限有限，必须先消去 \(1/x\) 项，所以 \(a=-\tfrac12\)；要让极限等于零，还必须有 \(b=\tfrac16\)。反过来，代入这两个值，商确实趋于零。因此唯一解是
+\[
+\boxed{a=-\frac12,\qquad b=\frac16}.
+\]</p>
+<p><strong>关键方法：</strong>复合展开时，列出每个外层项对目标阶数的贡献。本题的三阶项既来自 \(u\) 中的 \(-x^3/6\)，也来自 \(u^3/3\)。<br />
+<strong>常见错误与自查：</strong>处处用 \(\sin x\sim x\) 替换，导致漏掉 \(-x^3/6\)。遮住答案，试着说出两个三阶系数各来自哪一项。</p>
+<p><strong>主动回忆：</strong>不看解析，口述“先求收敛半径、再验端点”的理由，并分别指出第 2、3 题中哪些低阶项必须抵消。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排后续变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/16/math-d57470c9dd88/">较新：11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛</a><br><a href="/2026/11/15/motor-c6cd11d50f6e/">较早：FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

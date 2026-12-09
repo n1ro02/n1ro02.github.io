@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： Clarke 变换——如何把三相电流变成 αβ 两个分量？ 上期完成情况未知。 先复习一句：Park 变换用电角度，把固定的 αβ 分量转换成旋转的 dq 分量。上次检查题中，若真实 \(i_d=0,\ i_q=3\ \mathrm A\)，电角误差为 \"><meta name="theme-color" content="#f9fafb"><title>Clarke 变换——如何把三相电流变成 αβ 两个分量？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/02/motor-4495f1e9066b/"><meta property="og:title" content="Clarke 变换——如何把三相电流变成 αβ 两个分量？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： Clarke 变换——如何把三相电流变成 αβ 两个分量？ 上期完成情况未知。 先复习一句：Park 变换用电角度，把固定的 αβ 分量转换成旋转的 dq 分量。上次检查题中，若真实 \(i_d=0,\ i_q=3\ \mathrm A\)，电角误差为 \"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/02/motor-4495f1e9066b/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>Clarke 变换——如何把三相电流变成 αβ 两个分量？</h1><p class="article-meta"><time datetime="2026-11-02">2026-11-02</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>Clarke 变换——如何把三相电流变成 αβ 两个分量？</strong></p>
+<p><strong>上期完成情况未知。</strong> 先复习一句：Park 变换用电角度，把固定的 αβ 分量转换成旋转的 dq 分量。上次检查题中，若真实 \(i_d=0,\ i_q=3\ \mathrm A\)，电角误差为 \(-20^\circ\)，程序读到的 d 轴电流为负，约 \(-1.026\ \mathrm A\)。</p>
+<p>本期补上 Park 变换之前的一步；以下作为可选进阶。</p>
+<p><strong>1．核心概念：三根绕组，共同产生一个电流空间矢量</strong></p>
+<p>Clarke transformation，中文称 <strong>Clarke 变换或克拉克变换</strong>。</p>
+<p>理想三相绕组的正磁轴在<strong>电角空间</strong>里相隔 \(120^\circ\)。约定：</p>
+<ul>
+<li>a 相轴与 α 正轴重合，角度为 \(0^\circ\)；</li>
+<li>b 相轴在 \(120^\circ\)，c 相轴在 \(240^\circ\)；</li>
+<li>β 轴在 α 轴逆时针 \(90^\circ\)。</li>
+</ul>
+<p>这里的相轴是绕组产生磁场的方向，不是接线端子的位置。对多对极电机，也不能把这些电角直接当作截面上的机械夹角。</p>
+<p>本期采用<strong>幅值不变形式</strong>，假设绕组对称、三线制，无零序电流：</p>
+<p>\[
+i_a+i_b+i_c=0
+\]</p>
+<p><strong>2．关键公式：先投影，再归一化</strong></p>
+<p>将三相电流各自沿相轴的贡献投影到 α 轴：</p>
+<p>\[
+S_\alpha
+=i_a\cos0^\circ+i_b\cos120^\circ+i_c\cos240^\circ
+=i_a-\frac12i_b-\frac12i_c
+\]</p>
+<p>投影到 β 轴：</p>
+<p>\[
+S_\beta
+=i_a\sin0^\circ+i_b\sin120^\circ+i_c\sin240^\circ
+=\frac{\sqrt3}{2}(i_b-i_c)
+\]</p>
+<p>为什么还要乘 \(2/3\)？考虑三相瞬时值：</p>
+<p>\[
+i_a=I,\qquad i_b=i_c=-\frac I2
+\]</p>
+<p>此时合成方向沿 α，但直接投影求和得到 \(S_\alpha=3I/2\)。为了让变换后的矢量幅值等于相电流峰值 \(I\)，乘以 \(2/3\)：</p>
+<p>\[
+\boxed{i_\alpha=\frac23\left(i_a-\frac12i_b-\frac12i_c\right)}
+\]</p>
+<p>\[
+\boxed{i_\beta=\frac23\frac{\sqrt3}{2}(i_b-i_c)}
+\]</p>
+<p>再用 \(i_c=-i_a-i_b\)，可化简为常见的两电流形式：</p>
+<p>\[
+\boxed{i_\alpha=i_a,\qquad
+i_\beta=\frac{i_a+2i_b}{\sqrt3}}
+\]</p>
+<p><strong>\(i_\alpha=i_a\) 来自上述轴向、归一化和无零序假设，并非任意情况下都成立。</strong></p>
+<p><strong>3．小练习：把电流送到 Park 变换入口</strong></p>
+<p>以下为教学示例值：</p>
+<p>\[
+i_a=2\ \mathrm A,\qquad i_b=-1\ \mathrm A
+\]</p>
+<p>求：</p>
+<ol>
+<li>\(i_c\)；</li>
+<li>\(i_\alpha,i_\beta\)；</li>
+<li>若电角度 \(\theta_e=30^\circ\)，求 \(i_d,i_q\)。</li>
+</ol>
+<p>先自己计算，再看解析。</p>
+<hr />
+<p><strong>参考解析</strong></p>
+<p>由三相电流之和为零：</p>
+<p>\[
+i_c=-2-(-1)=\boxed{-1\ \mathrm A}
+\]</p>
+<p>Clarke 变换得到：</p>
+<p>\[
+i_\alpha=\boxed{2\ \mathrm A}
+\]</p>
+<p>\[
+i_\beta=\frac{2+2(-1)}{\sqrt3}
+=\boxed{0\ \mathrm A}
+\]</p>
+<p>因此，电流空间矢量沿 +α 方向。再做 Park 变换：</p>
+<p>\[
+i_d=i_\alpha\cos30^\circ+i_\beta\sin30^\circ
+=\boxed{\sqrt3\approx1.732\ \mathrm A}
+\]</p>
+<p>\[
+i_q=-i_\alpha\sin30^\circ+i_\beta\cos30^\circ
+=\boxed{-1\ \mathrm A}
+\]</p>
+<p>合理性检查：d 轴在 α 轴上方 \(30^\circ\)，电流沿 α，所以它在 +d 上的投影为正，在 +q 上的投影为负。同时：</p>
+<p>\[
+i_d^2+i_q^2=3+1=4=i_\alpha^2+i_\beta^2
+\]</p>
+<p><strong>4．常见错误与工程联系</strong></p>
+<ul>
+<li><strong>混用归一化方式</strong>：幅值不变与功率不变 Clarke 变换的系数不同，后续功率、转矩公式也需配套。</li>
+<li><strong>把三相电流平方和当成 αβ 平方和</strong>：本期约定下，\(\ i_a^2+i_b^2+i_c^2=\tfrac32(i_\alpha^2+i_\beta^2)\)。</li>
+<li><strong>交换 b、c 相却沿用原公式</strong>：这会改变 β 分量的符号，影响后续方向判断。</li>
+<li><strong>认为两路 ADC 读数可直接代公式</strong>：工程上须先完成零偏校准、单位换算，并确认电流正方向及采样有效性。</li>
+</ul>
+<p>工程中的对应顺序是：<strong>相电流测量 → Clarke 得到 αβ → Park 得到 dq → 电流 PI</strong>。本期只建立前两次坐标变换之间的联系。</p>
+<p>最后一个检查题：<strong>若 \(i_a=0,\ i_b=+\sqrt3\ \mathrm A,\ i_c=-\sqrt3\ \mathrm A\)，电流空间矢量指向 +α、−α、+β 还是 −β？</strong></p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/02/math-f763e19ed4d0/">较新：11 月 2 日｜今日短练：全微分复习与二重积分入门</a><br><a href="/2026/10/28/math-e2f3726e4c12/">较早：10 月 28 日｜第 13 组：条件极值与闭区域最值</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

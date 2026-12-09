@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 第一期先解决一个基础问题： FOC 为什么要把电流变到 dq 坐标系里？ 本期不需要前置任务，只用到三角函数。目标是理解： 同一个电流矢量，换一个跟着转子的观察角度，就能从不断变化的交流量变成容易控制的量。 1．先确定方向和角度 FOC 是 Field-Oriente"><meta name="theme-color" content="#f9fafb"><title>第一期先解决一个基础问题：FOC 为什么要把电流变到 dq 坐标系里？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/21/motor-f423fe77f4f2/"><meta property="og:title" content="第一期先解决一个基础问题：FOC 为什么要把电流变到 dq 坐标系里？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 第一期先解决一个基础问题： FOC 为什么要把电流变到 dq 坐标系里？ 本期不需要前置任务，只用到三角函数。目标是理解： 同一个电流矢量，换一个跟着转子的观察角度，就能从不断变化的交流量变成容易控制的量。 1．先确定方向和角度 FOC 是 Field-Oriente"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/21/motor-f423fe77f4f2/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>第一期先解决一个基础问题：FOC 为什么要把电流变到 dq 坐标系里？</h1><p class="article-meta"><time datetime="2026-10-21">2026-10-21</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>第一期先解决一个基础问题：<strong>FOC 为什么要把电流变到 dq 坐标系里？</strong></p>
+<p>本期不需要前置任务，只用到三角函数。目标是理解：<strong>同一个电流矢量，换一个跟着转子的观察角度，就能从不断变化的交流量变成容易控制的量。</strong></p>
+<p><strong>1．先确定方向和角度</strong></p>
+<p>FOC 是 Field-Oriented Control，中文通常叫“磁场定向控制”。以永磁同步电机为例，我们让坐标系跟随转子永磁体的磁场旋转。</p>
+<p>本期统一约定：</p>
+<ul>
+<li><strong>α、β 轴</strong>：固定在定子上，α 为零角度方向，β 在 α 逆时针 \(90^\circ\) 的方向。</li>
+<li><strong>d 轴</strong>：沿转子永磁体磁链方向；d 来自 direct，称直轴。</li>
+<li><strong>q 轴</strong>：在 d 轴逆时针 \(90^\circ\) 的方向；q 来自 quadrature，称交轴。</li>
+<li><strong>电角度 \(\theta_e\)</strong>：从 α 轴逆时针转到 d 轴的角度。</li>
+</ul>
+<p>机械角描述转轴实际转了多少；电角描述磁场在电气周期里转了多少。极对数为 \(p\) 时：</p>
+<p>\[
+\boxed{\theta_e=p\theta_m+\theta_0}
+\]</p>
+<p>其中 \(\theta_0\) 是角度零点偏置。例如，4 极电机有 <strong>2 对极</strong>，转轴转 \(30^\circ\)，电角就变化 \(60^\circ\)。</p>
+<p>后面使用旋变测角时，要把旋变读数换算、校准到这个电角度，才能用于 FOC。</p>
+<p><strong>2．dq 电流究竟是什么？</strong></p>
+<p>把定子电流产生的空间矢量记作 \(\boldsymbol i\)。经过 Clarke 变换，三相电流可以表示成固定坐标里的两个分量 \(i_\alpha,i_\beta\)。本期先把这两个量当作已知，暂不展开 Clarke 变换。</p>
+<p>然后，把这个电流矢量分别投影到 d、q 轴，就得到：</p>
+<ul>
+<li>\(i_d\)：沿转子磁链方向的电流分量。</li>
+<li>\(i_q\)：垂直于转子磁链方向的电流分量。</li>
+</ul>
+<p><strong>它们是同一个电流矢量的两个投影，不是另外两条真实绕组里的电流。</strong></p>
+<p>对理想表贴式永磁同步电机，在常用控制范围内，常取 \(i_d^*=0\)，主要通过 \(i_q\) 调节转矩。带星号的量表示目标值。</p>
+<p><strong>3．一步步推导 Park 变换</strong></p>
+<p>Park 变换就是“把固定坐标里的分量，转换到旋转坐标里”。</p>
+<p>d 轴与 α 轴夹角为 \(\theta_e\)，因此 d 方向的单位向量是：</p>
+<p>\[
+\boldsymbol e_d=
+\begin{bmatrix}
+\cos\theta_e\\
+\sin\theta_e
+\end{bmatrix}
+\]</p>
+<p>q 轴再逆时针转 \(90^\circ\)，其单位向量是：</p>
+<p>\[
+\boldsymbol e_q=
+\begin{bmatrix}
+-\sin\theta_e\\
+\cos\theta_e
+\end{bmatrix}
+\]</p>
+<p>电流矢量为：</p>
+<p>\[
+\boldsymbol i=
+\begin{bmatrix}
+i_\alpha\\
+i_\beta
+\end{bmatrix}
+\]</p>
+<p>向某个方向投影，就是与该方向的单位向量做点积，因此：</p>
+<p>\[
+\boxed{i_d=i_\alpha\cos\theta_e+i_\beta\sin\theta_e}
+\]</p>
+<p>\[
+\boxed{i_q=-i_\alpha\sin\theta_e+i_\beta\cos\theta_e}
+\]</p>
+<p>检查一下：当 \(\theta_e=0\) 时，d 与 α 重合，q 与 β 重合，于是 \(i_d=i_\alpha,\ i_q=i_\beta\)，符合直觉。</p>
+<p><strong>4．为什么这样能方便控制？</strong></p>
+<p>假设希望电流一直沿 q 轴，大小保持为 \(I\)。随着转子旋转，固定坐标中的电流分量需要不断变化：</p>
+<p>\[
+i_\alpha=-I\sin\theta_e,\qquad
+i_\beta=I\cos\theta_e
+\]</p>
+<p>代入刚才的公式：</p>
+<p>\[
+i_d=-I\sin\theta_e\cos\theta_e
++I\cos\theta_e\sin\theta_e=0
+\]</p>
+<p>\[
+i_q=I\sin^2\theta_e+I\cos^2\theta_e=I
+\]</p>
+<p>结果是：</p>
+<p>\[
+\boxed{i_d=0,\qquad i_q=I}
+\]</p>
+<p><strong>固定坐标里不断变化的电流，在跟随转子旋转的坐标里，可以成为恒定值。</strong> 后续 PI 电流环就能围绕 \(i_d^*,i_q^*\) 调节，使实际电流跟上目标。实际加减速或改变转矩时，dq 电流也会变化，并非永远恒定。</p>
+<p><strong>5．小练习：先自己算，再看解析</strong></p>
+<p>以下均为教学示例值：</p>
+<p>某电机有 4 极，规定 \(\theta_0=0\)。某时刻：</p>
+<p>\[
+\theta_m=30^\circ,\quad
+i_\alpha=-\sqrt3\ \mathrm A,\quad
+i_\beta=1\ \mathrm A
+\]</p>
+<p>求：</p>
+<ol>
+<li>电角度 \(\theta_e\)。</li>
+<li>\(i_d,i_q\)。</li>
+<li>若程序错误地把机械角直接当作电角，得到的 dq 电流是多少？</li>
+</ol>
+<hr />
+<p><strong>参考解析</strong></p>
+<p>4 极对应 \(p=2\)，所以：</p>
+<p>\[
+\theta_e=2\times30^\circ=60^\circ
+\]</p>
+<p>正确变换得到：</p>
+<p>\[
+i_d=(-\sqrt3)\frac12+1\frac{\sqrt3}{2}=0
+\]</p>
+<p>\[
+i_q=-(-\sqrt3)\frac{\sqrt3}{2}+1\frac12
+=\frac32+\frac12=2\ \mathrm A
+\]</p>
+<p>所以电流恰好沿正确的 q 轴。</p>
+<p>如果误用 \(30^\circ\)：</p>
+<p>\[
+\hat i_d=(-\sqrt3)\frac{\sqrt3}{2}+1\frac12=-1\ \mathrm A
+\]</p>
+<p>\[
+\hat i_q=-(-\sqrt3)\frac12+1\frac{\sqrt3}{2}
+=\sqrt3\ \mathrm A\approx1.732\ \mathrm A
+\]</p>
+<p><strong>电流本身没有变，但错误的观察角度让程序把一部分 q 轴电流认成了 d 轴电流。</strong> 这就是为什么角度比例、方向、零点都会直接影响电流控制。</p>
+<p>可以用下面的 Python 自行验证：</p>
+<pre><code class="language-python">import math
+
+def park(i_alpha, i_beta, angle_deg):
+    theta = math.radians(angle_deg)
+    i_d = i_alpha * math.cos(theta) + i_beta * math.sin(theta)
+    i_q = -i_alpha * math.sin(theta) + i_beta * math.cos(theta)
+    return round(i_d, 6), round(i_q, 6)
+
+print(&quot;正确电角：&quot;, park(-math.sqrt(3), 1, 60))
+print(&quot;误用机械角：&quot;, park(-math.sqrt(3), 1, 30))
+</code></pre>
+<p>预期输出分别是 <code>(0.0, 2.0)</code> 和 <code>(-1.0, 1.732051)</code>；浮点计算也可能显示 <code>-0.0</code>。</p>
+<p>还有一个合理性检查：纯坐标旋转不改变矢量长度，所以应满足：</p>
+<p>\[
+i_\alpha^2+i_\beta^2=i_d^2+i_q^2=4\ \mathrm A^2
+\]</p>
+<p>注意：<strong>角度用错时，这个长度检查仍可能通过</strong>，它不能单独证明角度正确。</p>
+<p><strong>6．常见错误</strong></p>
+<ul>
+<li><strong>把极数当极对数</strong>：4 极电机的 \(p=2\)。</li>
+<li><strong>混用角度与弧度</strong>：Python 的 <code>sin()</code>、<code>cos()</code> 接收弧度。</li>
+<li><strong>忽略坐标约定</strong>：不同资料的 q 轴方向或角度正方向可能不同，公式与代码必须一致。</li>
+<li><strong>认为 \(i_d=0\) 表示电机没有磁场</strong>：永磁体本身提供磁链；这里为零的是电流在 d 轴上的分量。</li>
+</ul>
+<p>工程里，本期内容对应电流控制链中的这一段：采集相电流，经过 Clarke 变换得到 \(i_\alpha,i_\beta\)，再用校准后的电角做 Park 变换，得到送给 PI 控制器的 \(i_d,i_q\)。</p>
+<p>最后留一个检查题：<strong>如果真实电流始终沿 q 轴，但程序使用的电角一直比真实值大 \(90^\circ\)，程序会把这股电流识别成哪个轴、什么正负方向？</strong></p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/21/math-1522470c1be6/">较新：10 月 21 日｜第 6 组：从不定积分到定积分</a><br><a href="/2026/10/20/math-945e19bed5c8/">较早：10 月 20 日｜第 5 组：换元复习与分部积分</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

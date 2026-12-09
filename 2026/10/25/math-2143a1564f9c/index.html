@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 25 日｜第 10 组：反常积分巩固与多元微分入门 今天共 3 道自编题，建议用时 23 分钟 。第 1 题复习昨天的反常积分，后两题从偏导数计算推进到“偏导存在与连续的关系”。 先做题 1．间隔复习：零点附近的反常积分｜6 分钟 讨论 \[ \int_0^"><meta name="theme-color" content="#f9fafb"><title>10 月 25 日｜第 10 组：反常积分巩固与多元微分入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/25/math-2143a1564f9c/"><meta property="og:title" content="10 月 25 日｜第 10 组：反常积分巩固与多元微分入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 25 日｜第 10 组：反常积分巩固与多元微分入门 今天共 3 道自编题，建议用时 23 分钟 。第 1 题复习昨天的反常积分，后两题从偏导数计算推进到“偏导存在与连续的关系”。 先做题 1．间隔复习：零点附近的反常积分｜6 分钟 讨论 \[ \int_0^"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/25/math-2143a1564f9c/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 25 日｜第 10 组：反常积分巩固与多元微分入门</h1><p class="article-meta"><time datetime="2026-10-25">2026-10-25</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 25 日｜第 10 组：反常积分巩固与多元微分入门</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>23 分钟</strong>。第 1 题复习昨天的反常积分，后两题从偏导数计算推进到“偏导存在与连续的关系”。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：零点附近的反常积分｜6 分钟</strong></p>
+<p>讨论
+\[
+\int_0^1\frac1{x^p}\,dx
+\]
+随实数 \(p\) 的敛散性，收敛时求其值。将结论与昨天的
+\(\displaystyle\int_1^{+\infty}x^{-p}\,dx\) 比较。</p>
+<p><strong>2．基本计算：偏导数与全微分｜7 分钟</strong></p>
+<p>设
+\[
+z=f(x,y)=x^2y+e^{xy}.
+\]</p>
+<p>（1）求 \(f_x,f_y\)。<br />
+（2）求 \(f_{xy},f_{yx}\)。<br />
+（3）写出 \(f\) 在点 \((1,0)\) 处的全微分。</p>
+<p><strong>3．典型概念题：偏导存在能否保证连续？｜10 分钟</strong></p>
+<p>设
+\[
+g(x,y)=
+\begin{cases}
+\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0),\\
+0,&amp;(x,y)=(0,0).
+\end{cases}
+\]</p>
+<p>（1）用定义求 \(g_x(0,0)\) 和 \(g_y(0,0)\)。<br />
+（2）判断 \(g\) 在原点是否连续、是否可微，说明理由。</p>
+<hr />
+<p><strong>请先独立作答，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>按定义，
+\[
+\int_0^1x^{-p}\,dx
+=\lim_{\varepsilon\to0^+}\int_\varepsilon^1x^{-p}\,dx.
+\]</p>
+<p>当 \(p\ne1\) 时，
+\[
+\int_\varepsilon^1x^{-p}\,dx
+=\frac{1-\varepsilon^{1-p}}{1-p}.
+\]</p>
+<p>若 \(p&lt;1\)，则 \(\varepsilon^{1-p}\to0\)，故积分收敛，且
+\[
+\boxed{\int_0^1x^{-p}\,dx=\frac1{1-p}}.
+\]
+若 \(p&gt;1\)，则该积分趋于 \(+\infty\)，发散。</p>
+<p>当 \(p=1\) 时，
+\[
+\int_\varepsilon^1\frac{dx}{x}
+=-\ln\varepsilon\to+\infty,
+\]
+也发散。</p>
+<p>所以
+\[
+\boxed{\int_0^1x^{-p}\,dx\text{ 收敛}\iff p&lt;1}.
+\]</p>
+<p><strong>关键结论：</strong></p>
+<table>
+<thead>
+<tr>
+<th>积分位置</th>
+<th>收敛条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\displaystyle\int_0^1x^{-p}\,dx\)</td>
+<td>\(p&lt;1\)</td>
+</tr>
+<tr>
+<td>\(\displaystyle\int_1^{+\infty}x^{-p}\,dx\)</td>
+<td>\(p&gt;1\)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常见错误：</strong>把无穷远处的判别条件直接用于零点附近。两题虽然被积函数相同，但取极限的位置不同。</p>
+<p><strong>自查：</strong>取 \(p=0\) 和 \(p=2\) 验证，你的判断是否符合直接计算的结果？</p>
+<p><strong>第 2 题</strong></p>
+<p>（1）对 \(x\) 求偏导时，将 \(y\) 视为常数：
+\[
+\boxed{f_x=2xy+ye^{xy}}.
+\]
+对 \(y\) 求偏导时，将 \(x\) 视为常数：
+\[
+\boxed{f_y=x^2+xe^{xy}}.
+\]</p>
+<p>（2）继续求导：
+\[
+f_{xy}
+=\frac{\partial}{\partial y}(2xy+ye^{xy})
+=2x+e^{xy}+xye^{xy},
+\]
+\[
+f_{yx}
+=\frac{\partial}{\partial x}(x^2+xe^{xy})
+=2x+e^{xy}+xye^{xy}.
+\]
+因此
+\[
+\boxed{f_{xy}=f_{yx}=2x+(1+xy)e^{xy}}.
+\]</p>
+<p>（3）本题一阶偏导数处处连续，因此 \(f\) 可微。在 \((1,0)\) 处，
+\[
+f_x(1,0)=0,\qquad f_y(1,0)=2.
+\]
+所以该点的全微分为
+\[
+\boxed{df\big|_{(1,0)}=2\,dy}.
+\]</p>
+<p><strong>关键公式与条件：</strong>函数可微时，
+\[
+df=f_x\,dx+f_y\,dy.
+\]
+一阶偏导数在某点的邻域内存在且在该点连续，是函数在该点可微的充分条件；混合二阶偏导数在邻域内连续时可以交换求导次序。</p>
+<p><strong>常见错误：</strong>对 \(x\) 求偏导时把 \(y\) 也求导；或计算 \(e^{xy}\) 的偏导时漏乘 \(y\) 或 \(x\)。</p>
+<p><strong>自查：</strong>“其余变量保持不变”是否贯彻到了每一步？代入点坐标是否在求导之后进行？</p>
+<p><strong>第 3 题</strong></p>
+<p>（1）由偏导数定义，
+\[
+g_x(0,0)
+=\lim_{h\to0}\frac{g(h,0)-g(0,0)}h.
+\]
+因为 \(g(h,0)=0\)，所以
+\[
+\boxed{g_x(0,0)=0}.
+\]
+同理，\(g(0,k)=0\)，故
+\[
+\boxed{g_y(0,0)=0}.
+\]</p>
+<p>（2）沿 \(y=0\) 趋近原点时，
+\[
+g(x,0)=0.
+\]
+但沿 \(y=x\) 趋近原点时，对 \(x\ne0\)，
+\[
+g(x,x)=\frac{x^2}{2x^2}=\frac12.
+\]
+两条路径得到的极限不同，因此二元极限不存在，函数在原点<strong>不连续</strong>。</p>
+<p>可微必连续，所以
+\[
+\boxed{g\text{ 在原点既不连续，也不可微}}.
+\]</p>
+<p><strong>关键关系：</strong>
+\[
+\text{可微}\Longrightarrow\text{连续},
+\qquad
+\text{可微}\Longrightarrow\text{各偏导数存在}.
+\]
+但“各偏导数存在”不能保证连续，也不能保证可微。偏导数只考察沿坐标轴方向的变化。</p>
+<p><strong>常见错误：</strong>只检查两条坐标轴，就判定二元极限存在。证明极限存在需要控制所有趋近方式；否定极限存在，只需找到两条结果不同的路径。</p>
+<p><strong>自查：</strong>你是否把“偏导存在”和“函数连续”分别检验了？否定连续后，是否正确利用了“可微必连续”？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，口述两种 \(p\) 型反常积分的收敛条件；再画出“可微、连续、偏导存在”之间成立的推导箭头。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/26/math-b615e0c43481/">较新：10 月 26 日｜第 11 组：可微判定与多元复合函数求导</a><br><a href="/2026/10/25/motor-edd2a1115602/">较早：角度偏差如何把 q 轴电流“混进”d 轴？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

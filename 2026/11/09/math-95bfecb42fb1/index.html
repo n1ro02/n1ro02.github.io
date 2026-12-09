@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 9 日｜考研数学一短练：复特征根与三角型共振 共 3 道自编题，建议用时 22 分钟 。先复习昨天的二重根，再练习共轭复根和三角函数作右端的非齐次方程。 先做题 1．间隔复习：二重根与初值｜5 分钟 求初值问题 \[ y&#x27;&#x27;-4y&#x27;+4y=0,\qquad "><meta name="theme-color" content="#f9fafb"><title>11 月 9 日｜考研数学一短练：复特征根与三角型共振 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/09/math-95bfecb42fb1/"><meta property="og:title" content="11 月 9 日｜考研数学一短练：复特征根与三角型共振 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 9 日｜考研数学一短练：复特征根与三角型共振 共 3 道自编题，建议用时 22 分钟 。先复习昨天的二重根，再练习共轭复根和三角函数作右端的非齐次方程。 先做题 1．间隔复习：二重根与初值｜5 分钟 求初值问题 \[ y&#x27;&#x27;-4y&#x27;+4y=0,\qquad "><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/09/math-95bfecb42fb1/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 9 日｜考研数学一短练：复特征根与三角型共振</h1><p class="article-meta"><time datetime="2026-11-09">2026-11-09</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 9 日｜考研数学一短练：复特征根与三角型共振</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。先复习昨天的二重根，再练习共轭复根和三角函数作右端的非齐次方程。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：二重根与初值｜5 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;-4y&#x27;+4y=0,\qquad y(0)=0,\quad y&#x27;(0)=1
+\]
+的解。</p>
+<p><strong>2．基本计算：共轭复根与实数解｜7 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;+2y&#x27;+5y=0,\qquad y(0)=1,\quad y&#x27;(0)=-1
+\]
+的实数解，并说明解的振幅如何随 \(x\) 变化。</p>
+<p><strong>3．典型题型：三角函数作右端时的共振｜10 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;+4y=\cos 2x,\qquad y(0)=0,\quad y&#x27;(0)=2
+\]
+的解。说明为什么 \(A\cos 2x+B\sin 2x\) 不能作为特解。</p>
+<hr />
+<p><strong>请先独立作答，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>特征方程为
+\[
+r^2-4r+4=(r-2)^2=0.
+\]
+由二重根 \(r=2\) 得通解 \(y=(C_1+C_2x)e^{2x}\)。代入初值：
+\[
+y(0)=C_1=0,\qquad y&#x27;(0)=2C_1+C_2=1.
+\]
+因此
+\[
+\boxed{y=xe^{2x}}.
+\]</p>
+<p><strong>关键公式：</strong>二阶常系数齐次方程有二重根 \(r_0\) 时，通解为 \((C_1+C_2x)e^{r_0x}\)。</p>
+<p><strong>常见错误与自查：</strong>只写 \(Ce^{2x}\)，会发现 \(y(0)=0\) 已经迫使 \(C=0\)，无法满足第二个初值。用乘积法则求导，检查你的解是否有 \(y&#x27;(0)=1\)。</p>
+<p><strong>第 2 题</strong></p>
+<p>特征方程为
+\[
+r^2+2r+5=0
+\quad\Longleftrightarrow\quad
+(r+1)^2=-4,
+\]
+所以 \(r=-1\pm2i\)。实数通解为
+\[
+y=e^{-x}(C_1\cos 2x+C_2\sin 2x).
+\]
+由 \(y(0)=1\) 得 \(C_1=1\)。对指数因子和括号分别求导，在 \(x=0\) 处得到
+\[
+y&#x27;(0)=-C_1+2C_2=-1,
+\]
+故 \(C_2=0\)，所求解为
+\[
+\boxed{y=e^{-x}\cos 2x}.
+\]
+当 \(x\) 增大时，振幅按 \(e^{-x}\) 衰减；解在两条包络线 \(y=\pm e^{-x}\) 之间振荡。</p>
+<p><strong>关键公式：</strong>实系数二阶常系数齐次方程有共轭复根 \(\alpha\pm i\beta\)（\(\beta&gt;0\)）时，实数通解为
+\[
+e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x).
+\]</p>
+<p><strong>常见错误与自查：</strong>漏写 \(e^{-x}\)，或求 \(y&#x27;(0)\) 时漏掉指数因子产生的 \(-C_1\)。将解求导一次，确认在零点处是 \(-1\)，而不是 \(0\)。</p>
+<p><strong>第 3 题</strong></p>
+<p>对应的齐次方程有特征根 \(\pm2i\)，所以
+\[
+y_h=C_1\cos 2x+C_2\sin 2x.
+\]
+直接试设 \(A\cos 2x+B\sin 2x\) 时，两项都是齐次解，代入 \(y&#x27;&#x27;+4y\) 只会得到 \(0\)。</p>
+<p>由于 \(\pm2i\) 都是<strong>单根</strong>，应将试设式乘一个 \(x\)，写成 \(y_p=x(A\cos 2x+B\sin 2x)\)。令 \(g=A\cos 2x+B\sin 2x\)，则 \(g&#x27;&#x27;+4g=0\)，由乘积法则，
+\[
+(xg)&#x27;&#x27;+4xg
+=2g&#x27;+x(g&#x27;&#x27;+4g)
+=-4A\sin 2x+4B\cos 2x.
+\]
+与右端 \(\cos 2x\) 对照，得 \(A=0,\ B=\frac14\)。于是
+\[
+y=C_1\cos 2x+C_2\sin 2x+\frac{x}{4}\sin 2x.
+\]
+特解及其一阶导数在 \(x=0\) 处都为零，所以初值给出 \(C_1=0,\ 2C_2=2\)。最终
+\[
+\boxed{y=\left(1+\frac{x}{4}\right)\sin 2x}.
+\]</p>
+<p><strong>关键方法：</strong>右端是 \(\cos\omega x\) 或 \(\sin\omega x\) 时，先检查 \(\pm i\omega\) 是否为特征根。若不是，试设 \(A\cos\omega x+B\sin\omega x\)；若是单根，则整体乘一个 \(x\)。</p>
+<p><strong>常见错误与自查：</strong>右端是余弦，就只猜 \(Ax\cos 2x\)。本题代入后，\(x\cos 2x\) 产生的是正弦项，而 \(x\sin 2x\) 才产生余弦项。比较系数后，再把最终解代回原方程和两个初值。</p>
+<p><strong>主动回忆：</strong>遮住解析，分别写出特征方程有两个不同实根、一个二重实根、一对共轭复根时的通解形式。</p>
+<p>把你的答案或卡住的那一步发来，我会据此安排后续变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/10/math-d83466bd4aa5/">较新：11 月 10 日｜考研数学一短练：数项级数入门</a><br><a href="/2026/11/08/math-f897a985aed3/">较早：11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

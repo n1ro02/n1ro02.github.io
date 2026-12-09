@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分 今天共 3 道自编题，建议用时 20 分钟 。第 1 题回顾 3 天前的泰勒展开，后两题开始学习不定积分。 先做题 1．间隔复习：相减后的极限｜5 分钟 求 \[ \lim_{x\to0}\frac{\ln("><meta name="theme-color" content="#f9fafb"><title>10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/19/math-58408a003613/"><meta property="og:title" content="10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分 今天共 3 道自编题，建议用时 20 分钟 。第 1 题回顾 3 天前的泰勒展开，后两题开始学习不定积分。 先做题 1．间隔复习：相减后的极限｜5 分钟 求 \[ \lim_{x\to0}\frac{\ln("><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/19/math-58408a003613/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分</h1><p class="article-meta"><time datetime="2026-10-19">2026-10-19</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>20 分钟</strong>。第 1 题回顾 3 天前的泰勒展开，后两题开始学习不定积分。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：相减后的极限｜5 分钟</strong></p>
+<p>求
+\[
+\lim_{x\to0}\frac{\ln(1+x)-x+\frac{x^2}{2}}{x^3}.
+\]</p>
+<p><strong>2．基本概念：原函数与积分常数｜6 分钟</strong></p>
+<p>在区间 \((0,+\infty)\) 上，已知
+\[
+F&#x27;(x)=2x+\frac1x,\qquad F(1)=0.
+\]</p>
+<p>（1）求 \(F(x)\)。<br />
+（2）若 \(G&#x27;(x)=F&#x27;(x)\)，能否断定 \(G(x)=F(x)\)？说明理由。</p>
+<p><strong>3．典型计算：换元与拆项｜9 分钟</strong></p>
+<p>求不定积分
+\[
+\int\frac{x^3}{1+x^2}\,dx,
+\]
+并通过求导检验结果。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>当 \(x\to0\) 时，
+\[
+\ln(1+x)
+=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3).
+\]
+代入后，一阶项和二阶项抵消：
+\[
+\frac{\ln(1+x)-x+\frac{x^2}{2}}{x^3}
+=\frac{\frac{x^3}{3}+o(x^3)}{x^3}
+=\frac13+o(1).
+\]
+因此
+\[
+\boxed{\text{原极限}=\frac13}.
+\]</p>
+<p><strong>关键公式：</strong>
+\[
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3),
+\quad x\to0.
+\]
+本题在零点附近有定义，且需要保留到抵消后第一个非零项。</p>
+<p><strong>常见错误：</strong>只展开到二阶，误把分子视为零；或将三阶项符号写成负号。</p>
+<p><strong>自查：</strong>分母是 \(x^3\)，分子是否保留到了三阶，并带有足以控制极限的余项？</p>
+<p><strong>第 2 题</strong></p>
+<p>（1）在 \(x&gt;0\) 时，
+\[
+F(x)=\int\left(2x+\frac1x\right)dx
+=x^2+\ln x+C.
+\]
+代入 \(F(1)=0\)：
+\[
+1+\ln1+C=0,
+\]
+故 \(C=-1\)，得到
+\[
+\boxed{F(x)=x^2+\ln x-1,\quad x&gt;0}.
+\]</p>
+<p>（2）不能直接断定相等。令
+\[
+H(x)=G(x)-F(x),
+\]
+则在 \((0,+\infty)\) 上，
+\[
+H&#x27;(x)=G&#x27;(x)-F&#x27;(x)=0.
+\]
+由拉格朗日中值定理的推论，\(H\) 在该区间上为常数，因此
+\[
+\boxed{G(x)=F(x)+C_0}.
+\]
+只有补充某一点的函数值相同，例如 \(G(1)=F(1)\)，才能确定 \(C_0=0\)。</p>
+<p><strong>关键公式与条件：</strong>
+\[
+\int\frac1x\,dx=\ln|x|+C,\quad x\ne0.
+\]
+本题限定 \(x&gt;0\)，所以写成 \(\ln x+C\)。在<strong>同一区间</strong>上，两个原函数相差一个常数。</p>
+<p><strong>常见错误：</strong>漏写积分常数；或认为“导数相同”必然意味着“函数相同”。</p>
+<p><strong>自查：</strong>将答案求导是否还原题目？代入 \(x=1\) 是否满足初始条件？</p>
+<p><strong>第 3 题</strong></p>
+<p><strong>方法一：先拆项。</strong></p>
+<p>观察到
+\[
+x^3=x(1+x^2)-x,
+\]
+因此
+\[
+\frac{x^3}{1+x^2}=x-\frac{x}{1+x^2}.
+\]
+于是
+\[
+\int\frac{x^3}{1+x^2}\,dx
+=\frac{x^2}{2}-\int\frac{x}{1+x^2}\,dx.
+\]
+令 \(u=1+x^2\)，则 \(du=2x\,dx\)，所以
+\[
+\int\frac{x}{1+x^2}\,dx
+=\frac12\int\frac{du}{u}
+=\frac12\ln(1+x^2).
+\]
+最终
+\[
+\boxed{\int\frac{x^3}{1+x^2}\,dx
+=\frac{x^2}{2}-\frac12\ln(1+x^2)+C}.
+\]</p>
+<p><strong>方法二：直接换元。</strong></p>
+<p>令 \(u=1+x^2\)，把 \(x^3dx\) 写成 \(x^2(x\,dx)\)：
+\[
+x^2=u-1,\qquad x\,dx=\frac12du.
+\]
+于是
+\[
+\int\frac{x^3}{1+x^2}\,dx
+=\frac12\int\frac{u-1}{u}\,du
+=\frac12(u-\ln u)+C.
+\]
+代回后与方法一相差常数 \(\frac12\)，可吸收到 \(C\) 中。</p>
+<p><strong>求导检验：</strong>
+\[
+\frac{d}{dx}\left[\frac{x^2}{2}-\frac12\ln(1+x^2)+C\right]
+=x-\frac{x}{1+x^2}
+=\frac{x^3}{1+x^2}.
+\]</p>
+<p><strong>关键公式与条件：</strong>
+\[
+\int\frac{u&#x27;(x)}{u(x)}\,dx=\ln|u(x)|+C,
+\]
+适用于 \(u\) 可导且不为零的区间。本题 \(1+x^2&gt;0\)，无需绝对值。</p>
+<p><strong>常见错误：</strong>换元时遗漏系数 \(\frac12\)；或换元后仍混用 \(x\) 与 \(u\)，没有把被积表达式完整转换。</p>
+<p><strong>自查：</strong>你的答案求导后能否还原原式？两种答案若只相差常数，是否都可以接受？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，写出 \(\ln(1+x)\) 到三阶的展开式，并口述“为什么原函数要加常数”；明天将安排一道换元积分变式。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/20/math-945e19bed5c8/">较新：10 月 20 日｜第 5 组：换元复习与分部积分</a><br><a href="/2026/10/18/math-4756e1876e7f/">较早：10 月 18 日｜第 3 组：微分中值定理与导数应用</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

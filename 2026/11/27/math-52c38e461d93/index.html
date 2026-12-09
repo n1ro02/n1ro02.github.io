@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值 共 3 道自编题，建议用时 22 分钟 。第 1 题复习 14 天前的泰勒展开；后两题综合定积分和多元函数极值。 先做题 1．间隔复习：泰勒展开求极限｜5 分钟 计算 \[ \lim_{x\to0}\fr"><meta name="theme-color" content="#f9fafb"><title>11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/27/math-52c38e461d93/"><meta property="og:title" content="11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值 共 3 道自编题，建议用时 22 分钟 。第 1 题复习 14 天前的泰勒展开；后两题综合定积分和多元函数极值。 先做题 1．间隔复习：泰勒展开求极限｜5 分钟 计算 \[ \lim_{x\to0}\fr"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/27/math-52c38e461d93/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值</h1><p class="article-meta"><time datetime="2026-11-27">2026-11-27</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<h2>11 月 27 日｜考研数学一短练：极限、定积分与二元函数极值</h2>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。第 1 题复习 14 天前的泰勒展开；后两题综合定积分和多元函数极值。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：泰勒展开求极限｜5 分钟</strong></p>
+<p>计算
+\[
+\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}.
+\]</p>
+<p><strong>2．定积分：参数积分求导｜7 分钟</strong></p>
+<p>设
+\[
+F(a)=\int_0^1\frac{x}{1+ax^2}\,dx,\qquad a&gt;0.
+\]</p>
+<p>（1）求 \(F(a)\)；<br />
+（2）求 \(F&#x27;(a)\)。</p>
+<p><strong>3．二元函数极值｜10 分钟</strong></p>
+<p>求函数
+\[
+f(x,y)=x^2+2y^2-2x-4y+2
+\]
+的极值及对应点，并说明它是否有最大值。</p>
+<p>请先独立作答，再查看解析。</p>
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>展开到三阶：
+\[
+\sin x=x-\frac{x^3}{6}+o(x^3),
+\]
+\[
+x\cos x=x\left(1-\frac{x^2}{2}+o(x^2)\right)
+=x-\frac{x^3}{2}+o(x^3).
+\]
+所以
+\[
+\sin x-x\cos x
+=\left(-\frac16+\frac12\right)x^3+o(x^3)
+=\frac{x^3}{3}+o(x^3).
+\]
+因此
+\[
+\boxed{\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}=\frac13}.
+\]</p>
+<p>关键点：分母是 \(x^3\)，且一次项相消，必须保留三阶项。</p>
+<p>常见错误：只用 \(\sin x\sim x\)、\(\cos x\sim1\)，导致分子被误判为零。</p>
+<p>自查：也可用洛必达法则三次求导验证结果。</p>
+<p><strong>第 2 题</strong></p>
+<p>令
+\[
+u=1+ax^2,\qquad du=2ax\,dx.
+\]
+则
+\[
+F(a)=\frac1{2a}\int_1^{1+a}\frac{du}{u}
+=\boxed{\frac{\ln(1+a)}{2a}}.
+\]</p>
+<p>对结果求导：
+\[
+F&#x27;(a)
+=\frac{1}{2}\left[
+\frac{a/(1+a)-\ln(1+a)}{a^2}
+\right].
+\]
+故
+\[
+\boxed{
+F&#x27;(a)=\frac{\frac{a}{1+a}-\ln(1+a)}{2a^2}}.
+\]</p>
+<p>也可直接对参数求导：
+\[
+F&#x27;(a)=\int_0^1-\frac{x^3}{(1+ax^2)^2}\,dx.
+\]
+两种结果应相同。</p>
+<p>关键公式：若被积函数及其关于参数的偏导满足条件，可在积分号下求导：
+\[
+\frac{d}{da}\int_\alpha^\beta f(x,a)\,dx
+=\int_\alpha^\beta\frac{\partial f}{\partial a}(x,a)\,dx.
+\]</p>
+<p>常见错误：换元时遗漏系数 \(1/(2a)\)。</p>
+<p>自查：因为 \(x&gt;0\) 时分母随 \(a\) 增大而增大，\(F(a)\) 应递减，所以 \(F&#x27;(a)&lt;0\)。</p>
+<p><strong>第 3 题</strong></p>
+<p>先求一阶偏导：
+\[
+f_x=2x-2,\qquad f_y=4y-4.
+\]
+令其同时为零：
+\[
+x=1,\qquad y=1.
+\]
+唯一驻点为
+\[
+\boxed{(1,1)}.
+\]</p>
+<p>二阶偏导为
+\[
+f_{xx}=2,\qquad f_{yy}=4,\qquad f_{xy}=0.
+\]
+判别式
+\[
+\Delta=f_{xx}f_{yy}-f_{xy}^2=8&gt;0,
+\]
+且 \(f_{xx}&gt;0\)，所以 \((1,1)\) 是极小值点。</p>
+<p>代入得
+\[
+f(1,1)=1+2-2-4+2=-1.
+\]
+故
+\[
+\boxed{f_{\min}=-1,\quad \text{在 }(1,1)\text{ 处取得}}.
+\]</p>
+<p>还可以配方：
+\[
+f(x,y)=(x-1)^2+2(y-1)^2-1.
+\]
+因此该极小值也是全局最小值。由于当 \(|x|\) 或 \(|y|\) 趋于无穷时，\(f(x,y)\to+\infty\)，函数<strong>没有最大值</strong>。</p>
+<p>常见错误：只找到驻点就停止，没有判断极值类型；或误称函数有最大值。</p>
+<p>自查：配方后两个平方项均非负，是否立即能看出最小值与取值点？</p>
+<p>主动回忆：遮住解析，默写 \(\sin x\)、\(\cos x\) 的低阶展开式，并口述二元函数极值判别的步骤。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/28/psychology-fe33e0a82ef6/">较新：心理学第10期｜习得性无助：为什么人在反复失败后，会逐渐失去尝试的动力？</a><br><a href="/2026/11/27/psychology-907eec142d0e/">较早：心理学第9期｜从众效应：为什么明明知道多数人可能错了，我们仍然选择跟随？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

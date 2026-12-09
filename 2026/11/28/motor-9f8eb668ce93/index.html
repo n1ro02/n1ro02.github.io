@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： PI 电流环——电流追上目标后，谁来维持所需的电压？ 上期完成情况未知。 先做一道前置自测：上期的电感 \(L_q\) 从 \(2\,\mathrm{mH}\) 加倍到 \(4\,\mathrm{mH}\)，施加的电压和电阻都相同，什么会变？答案是初始斜率"><meta name="theme-color" content="#f9fafb"><title>PI 电流环——电流追上目标后，谁来维持所需的电压？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/28/motor-9f8eb668ce93/"><meta property="og:title" content="PI 电流环——电流追上目标后，谁来维持所需的电压？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： PI 电流环——电流追上目标后，谁来维持所需的电压？ 上期完成情况未知。 先做一道前置自测：上期的电感 \(L_q\) 从 \(2\,\mathrm{mH}\) 加倍到 \(4\,\mathrm{mH}\)，施加的电压和电阻都相同，什么会变？答案是初始斜率"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/28/motor-9f8eb668ce93/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>PI 电流环——电流追上目标后，谁来维持所需的电压？</h1><p class="article-meta"><time datetime="2026-11-28">2026-11-28</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>PI 电流环——电流追上目标后，谁来维持所需的电压？</strong></p>
+<p><strong>上期完成情况未知。</strong> 先做一道前置自测：上期的电感 \(L_q\) 从 \(2\,\mathrm{mH}\) 加倍到 \(4\,\mathrm{mH}\)，施加的电压和电阻都相同，什么会变？答案是初始斜率减半、时间常数加倍，最终电流仍由 \(V/R_s\) 决定。记住这个关系，就可以把下面的闭环推导当作可选进阶。</p>
+<p><strong>先看 P 为什么会留下误差。</strong> 沿用上期的 q 轴单轴模型，假设转子静止，\(R_s,L_q\) 恒定，暂时忽略电压限幅和采样延迟。记目标电流为 \(i_q^*\)，误差为 \(e=i_q^*-i_q\)。若只用比例控制（Proportional control），电压指令为 \(v_q=K_p e\)。稳定时电感压降为零，但电阻仍需要电压：</p>
+<p>\[
+K_p(i_q^*-i_q)=R_s i_q
+\quad\Longrightarrow\quad
+i_q(\infty)=\frac{K_p}{R_s+K_p}\,i_q^*.
+\]</p>
+<p>目标电流为正时，比例控制要保留一点正误差，才能持续给出维持电流所需的电压。</p>
+<p><strong>积分项可以在误差归零后保留这份电压。</strong> PI 是 <em>Proportional–Integral</em>，即比例–积分控制。把积分项的输出记作 \(u_I\)：</p>
+<p>\[
+v_q=K_p e+u_I,\qquad \frac{\mathrm du_I}{\mathrm dt}=K_i e.
+\]</p>
+<p>\(e\) 用 A，\(v_q,u_I\) 用 V，\(K_p\) 的单位是 \(\mathrm{V/A}\)，\(K_i\) 的单位是 \(\mathrm{V/(A\cdot s)}\)。比例项随当下误差立即变化。积分项在误差为正时继续增加，在误差为零时停止变化，保留已经累积的电压。因此，若闭环稳定且电压足够，恒定目标下可以同时满足 \(e=0\) 和 \(u_I=R_s i_q^*\)。</p>
+<p><strong>小练习。</strong> 沿用教学参数 \(R_s=0.5\,\Omega\)、\(L_q=2\,\mathrm{mH}\)。目标电流从 0 跳到 \(2\,\mathrm A\)，电流和积分初值均为零，取 \(K_p=2\,\mathrm{V/A}\)。先算三项：① 刚给目标时，电压指令是多少？② 只用 P，电流最后是多少？③ 加上积分后，若电流稳定在 \(2\,\mathrm A\)，P 项和 I 项各输出多少？</p>
+<p><strong>参考解析</strong></p>
+<ol>
+<li>刚开始误差为 \(2\,\mathrm A\)，积分还没累积，电压指令是 \(2\times2=\boxed{4\,\mathrm V}\)。</li>
+<li>只用 P 时，\(i_q(\infty)=\frac{2}{0.5+2}\times2=\boxed{1.6\,\mathrm A}\)。验算：\(P\) 项给出 \(2(2-1.6)=0.8\,\mathrm V\)，正好等于电阻压降 \(0.5\times1.6=0.8\,\mathrm V\)。</li>
+<li>加入 I 项后，稳态误差为零，<strong>P 项为 \(0\,\mathrm V\)，I 项为 \(0.5\times2=\boxed{1\,\mathrm V}\)</strong>。这份电压维持 \(2\,\mathrm A\) 的电流。</li>
+</ol>
+<p>常见错误有三个：</p>
+<ul>
+<li><strong>把误差写成实际值减目标值。</strong> 按本期约定，电流偏低时误差应为正，PI 才会提高电压。</li>
+<li><strong>误差归零就清空积分。</strong> 归零的是积分的变化率。清空积分会丢掉维持电流所需的电压。</li>
+<li><strong>把连续积分公式直接搬到采样程序。</strong> 若 \(K_i\) 使用上面的连续单位，每次更新的累加量是 \(K_i T_s e\)，其中 \(T_s\) 是以秒为单位的采样周期。</li>
+</ul>
+<p>在 FOC 里，q 轴 PI 用采样并变换得到的 \(i_q\) 做反馈，输出 q 轴电压指令。看波形时，可以同时观察<strong>目标电流、实际电流和积分输出</strong>，就能看到电流逼近目标时，维持电压如何由积分项承担。</p>
+<p><strong>最后自测：</strong>仍用本题的 \(K_p\)，如果只用 P 时希望稳态达到 \(2\,\mathrm A\)，要把目标设为多少？若电阻随后升高，实际电流会往哪个方向变？</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/28/math-7d644996a611/">较新：11 月 28 日｜考研数学一短练：极限复习与中值定理</a><br><a href="/2026/11/28/psychology-fe33e0a82ef6/">较早：心理学第10期｜习得性无助：为什么人在反复失败后，会逐渐失去尝试的动力？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？ 上期完成情况未知。 先做一个前置自测：上期例子中，电机以 \(\omega_e=200\,\mathrm{rad/s}\) 正转，若两轴电流恒为零，哪一轴还有电压？答案是 q 轴 ：\"><meta name="theme-color" content="#f9fafb"><title>FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/15/motor-c6cd11d50f6e/"><meta property="og:title" content="FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？ 上期完成情况未知。 先做一个前置自测：上期例子中，电机以 \(\omega_e=200\,\mathrm{rad/s}\) 正转，若两轴电流恒为零，哪一轴还有电压？答案是 q 轴 ：\"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/15/motor-c6cd11d50f6e/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？</h1><p class="article-meta"><time datetime="2026-11-15">2026-11-15</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>FOC 的单轴 RL 电流模型——电压加上去，电流为什么不会立刻到位？</strong></p>
+<p><strong>上期完成情况未知。</strong> 先做一个前置自测：上期例子中，电机以 \(\omega_e=200\,\mathrm{rad/s}\) 正转，若两轴电流恒为零，哪一轴还有电压？答案是 <strong>q 轴</strong>：\(v_q=\omega_e\psi_f=8\,\mathrm V\)，而 \(v_d=0\)。留下的是永磁体反电动势。如果这一步还不熟，记住「电流为零，旋转的永磁体仍能感应电压」就够了；下面的模型推导可作为可选进阶。</p>
+<p><strong>1．核心概念：电压决定电流往哪变，电感决定变多快</strong></p>
+<p>RL model 是<strong>电阻–电感模型</strong>：\(R\) 表示电阻（\(\Omega\)），\(L\) 表示电感（H）。想象转子停住，电流起初为零。施加一个正电压后，电流先较快上升；随着电流增大，电阻压降 \(Ri\) 也增大，留给电感的电压越来越小，电流就越升越慢。</p>
+<p><strong>2．从 dq 方程取出一条轴</strong></p>
+<p>沿用 +d 对准永磁体磁链、+q 比 +d 逆时针领先 \(90^\circ\) 的约定。取转子静止、角度正确、定子电阻和电感为常数，观察 q 轴。此时 \(\omega_e=0\)，上期的旋转项消失：</p>
+<p>\[
+v_q=R_s i_q+L_q\frac{\mathrm di_q}{\mathrm dt}
+\quad\Longrightarrow\quad
+\boxed{\frac{\mathrm di_q}{\mathrm dt}=\frac{v_q-R_s i_q}{L_q}}
+\]</p>
+<p>右边很好读：<strong>先从施加的电压 \(v_q\) 扣掉电阻压降，剩下的电压除以电感，得到电流变化率（A/s）。</strong></p>
+<p>若从 \(i_q(0)=0\) 开始，施加恒定电压 \(V\)，电流最后趋近 \(V/R_s\)。把电流离终值还差多少记作 \(x=V/R_s-i_q\)，则：</p>
+<p>\[
+\frac{\mathrm dx}{\mathrm dt}=-\frac{R_s}{L_q}x
+\quad\Longrightarrow\quad
+\boxed{i_q(t)=\frac{V}{R_s}\left(1-e^{-t/\tau}\right)},\qquad
+\boxed{\tau=\frac{L_q}{R_s}}
+\]</p>
+<p>\(\tau\) 是<strong>时间常数</strong>，单位为秒。经过一个 \(\tau\)，电流到达终值的约 <strong>63.2%</strong>。这条曲线说的是「直接给定电压」时的电流响应，此时还没加 PI 闭环。</p>
+<p><strong>3．小练习：初始斜率、终值和上升速度</strong></p>
+<p>教学示例：\(R_s=0.5\,\Omega\)、\(L_q=2\,\mathrm{mH}\)，转子保持静止。q 轴电压从 \(0\) 跳到 \(1\,\mathrm V\)，初始电流为零。</p>
+<p>先手算三项：① 电流刚开始以多快的速度上升？② 最终趋近多少安培？③ \(4\,\mathrm{ms}\) 时是多少安培？</p>
+<p><strong>参考解析</strong></p>
+<ul>
+<li><strong>初始斜率：</strong>此时 \(R_si_q=0\)，所以 \(\dot i_q(0^+)=1/0.002=\boxed{500\,\mathrm{A/s}}\)。</li>
+<li><strong>终值：</strong>电流稳定后 \(\dot i_q=0\)，所以 \(i_q(\infty)=1/0.5=\boxed{2\,\mathrm A}\)。</li>
+<li><strong>4 ms 时：</strong>\(\tau=0.002/0.5=0.004\,\mathrm s\)，刚好过去一个时间常数，因此 \(i_q(4\,\mathrm{ms})=2(1-e^{-1})\approx\boxed{1.264\,\mathrm A}\)。</li>
+</ul>
+<p>检验一下：若误把初始斜率当成恒定斜率，会算出 \(500\times0.004=2\,\mathrm A\)。实际值更低，因为电流上升后，电阻压降已经开始分走电压。</p>
+<p><strong>常见错误与工程联系</strong></p>
+<ul>
+<li><strong>把 \(V/R_s\) 当成一加电压就有的电流。</strong> 它是稳态值；有限电压下，电感电流不会瞬间跳变。</li>
+<li><strong>把时间常数写成 \(R_s/L_q\)。</strong> \(R_s/L_q\) 的单位是 \(\mathrm{s^{-1}}\)，它的倒数才是时间。</li>
+<li><strong>把静止模型直接套到转动时。</strong> 转起来后，q 轴还要考虑 \(\omega_e\psi_d\)。同样的 \(v_q\)，留给电流上升的电压可能更少。</li>
+</ul>
+<p>在 FOC 里，电流 PI 的输出是<strong>电压指令</strong>。这期先搞清被控制的电机怎样响应电压，下一步才好理解 PI 如何加快电流跟踪。</p>
+<p><strong>最后自测：</strong>如果只把 \(L_q\) 从 \(2\,\mathrm{mH}\) 加倍到 \(4\,\mathrm{mH}\)，初始斜率、最终电流、到达终值 63.2% 的时间，哪两项会变？</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/15/math-380f1798752a/">较新：11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数</a><br><a href="/2026/11/13/math-fa486031bb26/">较早：11 月 13 日｜考研数学一短练：幂级数求导、展开与误差估计</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

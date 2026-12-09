@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根 共 3 道自编题，建议用时 22 分钟 。第 1 题回顾两周前的反常积分，第 2、3 题把上次练过的特征单根推广到二重根。 先做题 1．间隔复习：两端都要判敛散｜5 分钟 是否存在实数 \(p\)，使反常积"><meta name="theme-color" content="#f9fafb"><title>11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/08/math-f897a985aed3/"><meta property="og:title" content="11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根 共 3 道自编题，建议用时 22 分钟 。第 1 题回顾两周前的反常积分，第 2、3 题把上次练过的特征单根推广到二重根。 先做题 1．间隔复习：两端都要判敛散｜5 分钟 是否存在实数 \(p\)，使反常积"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/08/math-f897a985aed3/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根</h1><p class="article-meta"><time datetime="2026-11-08">2026-11-08</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。第 1 题回顾两周前的反常积分，第 2、3 题把上次练过的特征单根推广到二重根。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：两端都要判敛散｜5 分钟</strong></p>
+<p>是否存在实数 \(p\)，使反常积分
+\[
+\int_0^{+\infty}\frac{dx}{x^p}
+\]
+收敛？请说明理由。</p>
+<p><strong>2．基本计算：特征方程有二重根｜7 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;+2y&#x27;+y=0,\qquad y(0)=1,\quad y&#x27;(0)=0
+\]
+的解。说明为什么通解不能写成 \(C_1e^{-x}+C_2e^{-x}\)。</p>
+<p><strong>3．典型题型：非齐次方程中的二重根共振｜10 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;+2y&#x27;+y=e^{-x},\qquad y(0)=1,\quad y&#x27;(0)=0
+\]
+的解。解释为什么试设 \(y_p=Axe^{-x}\) 仍然无效。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>在 \(x=1\) 处分开，两端分别取极限：
+\[
+\int_0^{+\infty}x^{-p}\,dx
+=\lim_{\varepsilon\to0^+}\int_\varepsilon^1x^{-p}\,dx
++\lim_{R\to+\infty}\int_1^R x^{-p}\,dx.
+\]
+这里等式右边的两个极限必须各自存在且有限，原积分才收敛。</p>
+<p>当 \(p\ne1\) 时，截断后的两个积分分别为
+\[
+\frac{1-\varepsilon^{1-p}}{1-p},
+\qquad
+\frac{R^{1-p}-1}{1-p}.
+\]
+前者仅在 \(p&lt;1\) 时有有限极限，后者仅在 \(p&gt;1\) 时有有限极限。当 \(p=1\) 时，两端分别出现 \(-\ln\varepsilon\) 和 \(\ln R\)，都发散。因此 <strong>不存在这样的 \(p\)</strong>。</p>
+<p><strong>关键规则：</strong>\(\int_0^1x^{-p}dx\) 收敛要求 \(p&lt;1\)，\(\int_1^\infty x^{-p}dx\) 收敛要求 \(p&gt;1\)。原题需要同时满足两个条件。</p>
+<p><strong>常见错误与自查：</strong>只检查无穷远端。用 \(p=2\) 检验：右端收敛了，左端是否仍然发散？</p>
+<p><strong>第 2 题</strong></p>
+<p>特征方程为
+\[
+r^2+2r+1=(r+1)^2=0.
+\]
+所以 \(r=-1\) 是二重根，两个线性无关的解为 \(e^{-x}\) 和 \(xe^{-x}\)，通解是
+\[
+y=(C_1+C_2x)e^{-x}.
+\]
+由 \(y(0)=1\) 得 \(C_1=1\)。再求导：
+\[
+y&#x27;=(C_2-C_1-C_2x)e^{-x}.
+\]
+由 \(y&#x27;(0)=0\) 得 \(C_2=C_1=1\)，因此
+\[
+\boxed{y=(1+x)e^{-x}}.
+\]</p>
+<p><strong>关键公式与条件：</strong>二阶常系数齐次方程若有二重根 \(r_0\)，则通解为 \((C_1+C_2x)e^{r_0x}\)。两个相同的指数项合并后只有一个独立常数，无法表示全部解。</p>
+<p><strong>常见错误与自查：</strong>把二重根当成两个不同根，写出两个相同的指数项。对最终答案求导应得 \(y&#x27;=-xe^{-x}\)，再检查两个初值。</p>
+<p><strong>第 3 题</strong></p>
+<p>第 2 题已经说明 \(xe^{-x}\) 是齐次方程的解，因此试设 \(Axe^{-x}\)，代入左边仍得到 \(0\)。由于 \(-1\) 是<strong>二重根</strong>，应改设 \(y_p=Ax^2e^{-x}\)。</p>
+<p>令 \(y=e^{-x}u(x)\)。由乘积求导，
+\[
+y&#x27;=e^{-x}(u&#x27;-u),\qquad
+y&#x27;&#x27;=e^{-x}(u&#x27;&#x27;-2u&#x27;+u).
+\]
+代回原方程，左边化为 \(e^{-x}u&#x27;&#x27;\)，所以 \(u&#x27;&#x27;=1\)。积分两次得
+\[
+u(x)=\frac{x^2}{2}+C_2x+C_1.
+\]
+由 \(y(0)=u(0)=1\) 得 \(C_1=1\)；由 \(y&#x27;(0)=u&#x27;(0)-u(0)=0\) 得 \(C_2=1\)。故
+\[
+\boxed{y=e^{-x}\left(1+x+\frac{x^2}{2}\right)}.
+\]</p>
+<p><strong>关键公式与条件：</strong>对二阶常系数方程，若右端为 \(ce^{\lambda x}\)，且 \(\lambda\) 是特征方程的 \(k\) 重根，可设特解为 \(Ax^ke^{\lambda x}\)；若 \(\lambda\) 不是特征根，则取 \(k=0\)。</p>
+<p><strong>常见错误与自查：</strong>只乘一个 \(x\)，或求出特解就忘了初值。可以把答案减去第 2 题的解：差应为 \(\tfrac12x^2e^{-x}\)，它的函数值和一阶导数在 \(x=0\) 都应为零。</p>
+<p><strong>主动回忆：</strong>遮住解析，写出两种 \(p\) 型反常积分的收敛条件，再口述特征根的重数怎样决定试设特解时要乘几个 \(x\)。</p>
+<p>把你的答案或卡住的那一步发来，我会据此安排后续变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/09/math-95bfecb42fb1/">较新：11 月 9 日｜考研数学一短练：复特征根与三角型共振</a><br><a href="/2026/11/08/motor-44f6e819c9f7/">较早：PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

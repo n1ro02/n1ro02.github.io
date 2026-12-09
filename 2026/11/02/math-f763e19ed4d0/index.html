@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 2 日｜今日短练：全微分复习与二重积分入门 共 3 道自编题，建议用时 22 分钟 。先回顾一周前的全微分，再将一元定积分拓展到二重积分。 先做题 1．间隔复习：全微分与近似计算｜5 分钟 设 \(f(x,y)=\ln(x+y)\)。 （1）求 \(f\) "><meta name="theme-color" content="#f9fafb"><title>11 月 2 日｜今日短练：全微分复习与二重积分入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/02/math-f763e19ed4d0/"><meta property="og:title" content="11 月 2 日｜今日短练：全微分复习与二重积分入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 2 日｜今日短练：全微分复习与二重积分入门 共 3 道自编题，建议用时 22 分钟 。先回顾一周前的全微分，再将一元定积分拓展到二重积分。 先做题 1．间隔复习：全微分与近似计算｜5 分钟 设 \(f(x,y)=\ln(x+y)\)。 （1）求 \(f\) "><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/02/math-f763e19ed4d0/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 2 日｜今日短练：全微分复习与二重积分入门</h1><p class="article-meta"><time datetime="2026-11-02">2026-11-02</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 2 日｜今日短练：全微分复习与二重积分入门</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。先回顾一周前的全微分，再将一元定积分拓展到二重积分。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：全微分与近似计算｜5 分钟</strong></p>
+<p>设 \(f(x,y)=\ln(x+y)\)。</p>
+<p>（1）求 \(f\) 在 \((1,1)\) 处的全微分。<br />
+（2）利用全微分，估算
+\[
+\ln(1.02+0.99)-\ln2.
+\]</p>
+<p><strong>2．基本概念与计算：矩形区域上的二重积分｜7 分钟</strong></p>
+<p>设 \(D=[0,1]\times[0,2]\)，计算
+\[
+\iint_D(x+y)\,dA,
+\]
+并求函数 \(x+y\) 在 \(D\) 上的平均值。</p>
+<p><strong>3．典型题型：三角形区域与交换积分次序｜10 分钟</strong></p>
+<p>设
+\[
+D=\{(x,y):0\le x\le y\le1\}.
+\]
+计算
+\[
+I=\iint_D e^{y^2}\,dA.
+\]
+要求分别写出两种积分次序的累次积分，并选择方便的次序求值。</p>
+<hr />
+<p><strong>请先独立作答，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>在 \(x+y&gt;0\) 内，
+\[
+f_x=f_y=\frac1{x+y}.
+\]
+一阶偏导连续，因此函数可微。在 \((1,1)\) 处，
+\[
+\boxed{df=\frac12\,dx+\frac12\,dy}.
+\]</p>
+<p>取 \(\Delta x=0.02,\ \Delta y=-0.01\)，由可微函数的线性近似，
+\[
+\Delta f\approx f_x(1,1)\Delta x+f_y(1,1)\Delta y,
+\]
+所以
+\[
+\boxed{\ln(2.01)-\ln2\approx0.005}.
+\]</p>
+<p><strong>关键公式与条件：</strong>函数可微时，
+\[
+\Delta f=f_x\Delta x+f_y\Delta y+o\!\left(\sqrt{\Delta x^2+\Delta y^2}\right).
+\]
+增量较小时，可以用线性部分近似函数增量。</p>
+<p><strong>常见错误：</strong>把近似号写成等号；忽略 \(\Delta y=-0.01\) 的负号。</p>
+<p><strong>自查：</strong>总和从 \(2\) 增加到 \(2.01\)，对数增量应为正，你的结果是否符合？</p>
+<p><strong>第 2 题</strong></p>
+<p>先对 \(y\) 积分，再对 \(x\) 积分：
+\[
+\begin{aligned}
+\iint_D(x+y)\,dA
+&amp;=\int_0^1\left[\int_0^2(x+y)\,dy\right]dx\\
+&amp;=\int_0^1(2x+2)\,dx\\
+&amp;=\boxed{3}.
+\end{aligned}
+\]</p>
+<p>区域面积为 \(S_D=1\times2=2\)，因此平均值为
+\[
+\boxed{\overline f=\frac1{S_D}\iint_Df\,dA=\frac32}.
+\]</p>
+<p><strong>关键公式与条件：</strong>连续函数在矩形区域上的二重积分可化为累次积分；函数的区域平均值是“积分除以面积”。特别地，
+\[
+\iint_D1\,dA=S_D.
+\]</p>
+<p><strong>常见错误：</strong>求平均值时忘记除以面积；内层对 \(y\) 积分时，把 \(x\) 也当作积分变量处理。</p>
+<p><strong>自查：</strong>区域内 \(0\le x+y\le3\)，平均值是否在这个范围内？</p>
+<p><strong>第 3 题</strong></p>
+<p>区域由 \(x=0,\ y=x,\ y=1\) 围成。</p>
+<p>固定 \(x\)，有 \(x\le y\le1\)，所以
+\[
+I=\int_0^1dx\int_x^1e^{y^2}\,dy.
+\]
+这种次序需要先对 \(e^{y^2}\) 关于 \(y\) 积分，不便直接计算。</p>
+<p>固定 \(y\)，则 \(0\le x\le y\)，因此交换次序：
+\[
+I=\int_0^1dy\int_0^y e^{y^2}\,dx.
+\]
+内层积分中 \(y\) 是常数，故
+\[
+I=\int_0^1 y e^{y^2}\,dy.
+\]
+令 \(u=y^2\)，则 \(du=2y\,dy\)，得到
+\[
+I=\frac12\int_0^1e^u\,du
+=\boxed{\frac{e-1}{2}}.
+\]</p>
+<p><strong>关键方法与条件：</strong>本题被积函数连续、区域有界，可以交换积分次序。交换时应根据<strong>同一个区域</strong>重新确定积分限，不能只调换微分符号。</p>
+<p><strong>常见错误：</strong>交换后仍沿用原积分限；或认为 \(e^{y^2}\) 没有初等原函数，就无法求出该二重积分。</p>
+<p><strong>自查：</strong>新积分限是否仍表示 \(0\le x\le y\le1\)？先对 \(x\) 积分后，是否得到 \(y e^{y^2}\)？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，默写全微分近似公式和区域平均值公式，再画出第 3 题的三角形，分别用水平线、竖直线描述积分范围。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/03/math-c8f0b0a39926/">较新：11 月 3 日｜今日短练：二重积分复习与极坐标换元</a><br><a href="/2026/11/02/motor-4495f1e9066b/">较早：Clarke 变换——如何把三相电流变成 αβ 两个分量？</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

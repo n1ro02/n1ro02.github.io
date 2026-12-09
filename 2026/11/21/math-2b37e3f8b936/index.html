@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 21 日｜考研数学一短练：傅里叶级数入门 共 3 道自编题，建议用时 23 分钟 。今天从函数奇偶性开始，推导 \(f(x)=x\) 的傅里叶级数，并联系前面学过的反正切幂级数。 先做题 1．基本概念：奇偶性与傅里叶系数｜5 分钟 设 \(f(x)\) 在 "><meta name="theme-color" content="#f9fafb"><title>11 月 21 日｜考研数学一短练：傅里叶级数入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/21/math-2b37e3f8b936/"><meta property="og:title" content="11 月 21 日｜考研数学一短练：傅里叶级数入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 21 日｜考研数学一短练：傅里叶级数入门 共 3 道自编题，建议用时 23 分钟 。今天从函数奇偶性开始，推导 \(f(x)=x\) 的傅里叶级数，并联系前面学过的反正切幂级数。 先做题 1．基本概念：奇偶性与傅里叶系数｜5 分钟 设 \(f(x)\) 在 "><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/21/math-2b37e3f8b936/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 21 日｜考研数学一短练：傅里叶级数入门</h1><p class="article-meta"><time datetime="2026-11-21">2026-11-21</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 21 日｜考研数学一短练：傅里叶级数入门</strong></p>
+<p>共 3 道自编题，建议用时 <strong>23 分钟</strong>。今天从函数奇偶性开始，推导 \(f(x)=x\) 的傅里叶级数，并联系前面学过的反正切幂级数。</p>
+<h3>先做题</h3>
+<p><strong>1．基本概念：奇偶性与傅里叶系数｜5 分钟</strong></p>
+<p>设 \(f(x)\) 在 \([-\pi,\pi]\) 上可积，其傅里叶系数为
+\[
+a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,
+\qquad
+b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx.
+\]</p>
+<p>分别回答：</p>
+<p>（1）若 \(f\) 是奇函数，哪些系数必为零？<br />
+（2）若 \(f\) 是偶函数，哪些系数必为零？<br />
+（3）这些结论依赖的是三角函数的什么性质？</p>
+<p><strong>2．典型计算：求 \(f(x)=x\) 的傅里叶级数｜10 分钟</strong></p>
+<p>将
+\[
+f(x)=x,\qquad -\pi&lt;x&lt;\pi
+\]
+展开成傅里叶级数，并说明该级数在 \(x=\pm\pi\) 处收敛到什么值。</p>
+<p><strong>3．知识连接：利用傅里叶级数求和｜8 分钟</strong></p>
+<p>利用第 2 题的结果，证明
+\[
+1-\frac13+\frac15-\frac17+\cdots=\frac\pi4.
+\]</p>
+<p>再说明这个结果与之前学过的
+\[
+\arctan x
+=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots
+\]
+有什么联系。</p>
+<hr />
+<p>请先独立完成，再查看下面的解析。</p>
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>因为 \(\cos nx\) 是偶函数，\(\sin nx\) 是奇函数：</p>
+<p>若 \(f\) 是奇函数，则</p>
+<ul>
+<li>\(f(x)\cos nx\) 是奇函数；</li>
+<li>\(f(x)\sin nx\) 是偶函数。</li>
+</ul>
+<p>奇函数在对称区间上的积分为零，所以
+\[
+\boxed{a_0=a_n=0}.
+\]
+此时傅里叶级数中只可能保留正弦项。</p>
+<p>若 \(f\) 是偶函数，则</p>
+<ul>
+<li>\(f(x)\cos nx\) 是偶函数；</li>
+<li>\(f(x)\sin nx\) 是奇函数。</li>
+</ul>
+<p>因此
+\[
+\boxed{b_n=0}.
+\]
+此时傅里叶级数中只可能保留常数项和余弦项。</p>
+<p>关键依据：奇偶函数的乘法规则，以及奇函数在对称区间上的积分为零。</p>
+<p>常见错误：认为奇函数对应余弦级数。应记住：\(\sin nx\) 本身是奇函数，所以奇函数通常展开为正弦级数。</p>
+<p>自查：两个奇函数相乘是偶函数，因此 \(f(x)\sin nx\) 的积分不一定为零。</p>
+<p><strong>第 2 题</strong></p>
+<p>函数 \(f(x)=x\) 是奇函数，因此
+\[
+a_0=a_n=0.
+\]
+只需计算 \(b_n\)：
+\[
+b_n=\frac1\pi\int_{-\pi}^{\pi}x\sin nx\,dx.
+\]
+被积函数为偶函数，所以
+\[
+b_n=\frac2\pi\int_0^\pi x\sin nx\,dx.
+\]</p>
+<p>使用分部积分。取
+\[
+u=x,\qquad dv=\sin nx\,dx,
+\]
+则
+\[
+du=dx,\qquad v=-\frac{\cos nx}{n}.
+\]
+于是
+\[
+\begin{aligned}
+\int_0^\pi x\sin nx\,dx
+&amp;=\left[-\frac{x\cos nx}{n}\right]_0^\pi
++\frac1n\int_0^\pi\cos nx\,dx\\
+&amp;=-\frac{\pi\cos n\pi}{n}\\
+&amp;=-\frac{\pi(-1)^n}{n}.
+\end{aligned}
+\]
+因此
+\[
+b_n=\frac2\pi\left[-\frac{\pi(-1)^n}{n}\right]
+=\frac{2(-1)^{n+1}}n.
+\]</p>
+<p>所以在 \(-\pi&lt;x&lt;\pi\) 内，
+\[
+\boxed{
+x=2\sum_{n=1}^{\infty}
+\frac{(-1)^{n+1}}n\sin nx}.
+\]</p>
+<p>即
+\[
+x=2\left(
+\sin x-\frac{\sin2x}{2}
++\frac{\sin3x}{3}
+-\frac{\sin4x}{4}+\cdots
+\right).
+\]</p>
+<p>将 \(f(x)=x\) 作 \(2\pi\) 周期延拓后，在 \(x=\pi\) 处，左极限为 \(\pi\)，右极限对应于 \(-\pi\)。满足傅里叶收敛条件时，级数在跳跃点收敛到左右极限的平均值：
+\[
+\frac{\pi+(-\pi)}2=0.
+\]
+因此在 \(x=\pi\) 和 \(x=-\pi\) 处，
+\[
+\boxed{\text{傅里叶级数收敛到 }0}.
+\]</p>
+<p>关键公式：在连续点，傅里叶级数收敛到函数值；在跳跃间断点，收敛到
+\[
+\frac{f(x^-)+f(x^+)}2.
+\]</p>
+<p>常见错误：直接认为端点处收敛到 \(\pi\) 或 \(-\pi\)，忽略了周期延拓后端点是跳跃点。</p>
+<p>自查：将 \(x=\pi\) 代入所得正弦级数，每个正弦项均为零，结果是否确实为零？</p>
+<p><strong>第 3 题</strong></p>
+<p>在第 2 题的展开式中取
+\[
+x=\frac\pi2.
+\]
+由于该点位于区间内部且函数连续，傅里叶级数收敛到 \(\pi/2\)：
+\[
+\frac\pi2
+=2\sum_{n=1}^{\infty}
+\frac{(-1)^{n+1}}n
+\sin\frac{n\pi}{2}.
+\]</p>
+<p>当 \(n\) 为偶数时，
+\[
+\sin\frac{n\pi}{2}=0.
+\]
+当 \(n=1,3,5,7,\ldots\) 时，正弦值依次为
+\[
+1,-1,1,-1,\ldots
+\]
+所以
+\[
+\frac\pi2
+=2\left(1-\frac13+\frac15-\frac17+\cdots\right).
+\]
+两边除以 \(2\)，得到
+\[
+\boxed{
+1-\frac13+\frac15-\frac17+\cdots=\frac\pi4}.
+\]</p>
+<p>此前已经推导过
+\[
+\arctan x
+=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots,
+\qquad |x|&lt;1.
+\]
+当 \(x\to1^-\) 时，在适当的端点收敛理论支持下，可以得到
+\[
+\arctan1
+=1-\frac13+\frac15-\frac17+\cdots.
+\]
+又因为
+\[
+\arctan1=\frac\pi4,
+\]
+所以幂级数与傅里叶级数从不同路径给出了同一个结果。</p>
+<p>关键认识：同一个数值恒等式可能来自不同知识模块。幂级数方法来自函数展开，傅里叶方法来自周期函数的三角展开。</p>
+<p>常见错误：在 \(x=\pi/2\) 处把所有奇数项都看成正数；实际上 \(\sin(n\pi/2)\) 在奇数下标处交替取 \(1\) 和 \(-1\)。</p>
+<p>自查：逐项代入 \(n=1,2,3,4,5\)，确认留下的前三个非零项确实是
+\[
+1,\quad-\frac13,\quad\frac15.
+\]</p>
+<p>主动回忆：遮住解析，口述“奇函数为什么只剩正弦项”，并默写跳跃点处傅里叶级数的收敛值公式。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/22/math-56612be51496/">较新：11 月 22 日｜考研数学一短练：偶函数的傅里叶级数</a><br><a href="/2026/11/19/math-5b81f119cf79/">较早：11 月 19 日｜考研数学一短练：级数敛散性综合判断</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

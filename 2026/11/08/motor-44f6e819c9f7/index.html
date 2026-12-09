@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？ 上期完成情况未知。 先用上一期的题热身：当 \(i_a=0,\ i_b=+\sqrt3\,\mathrm A,\ i_c=-\sqrt3\,\mathrm A\) 时，Clark"><meta name="theme-color" content="#f9fafb"><title>PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/08/motor-44f6e819c9f7/"><meta property="og:title" content="PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？ 上期完成情况未知。 先用上一期的题热身：当 \(i_a=0,\ i_b=+\sqrt3\,\mathrm A,\ i_c=-\sqrt3\,\mathrm A\) 时，Clark"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/08/motor-44f6e819c9f7/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？</h1><p class="article-meta"><time datetime="2026-11-08">2026-11-08</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？</strong></p>
+<p><strong>上期完成情况未知。</strong> 先用上一期的题热身：当 \(i_a=0,\ i_b=+\sqrt3\,\mathrm A,\ i_c=-\sqrt3\,\mathrm A\) 时，Clarke 变换得到 \(i_\alpha=0,\ i_\beta=2\,\mathrm A\)，所以电流矢量指向 <strong>+β</strong>。本期只需要记住一点：<strong>αβ 固定在定子上，dq 跟随转子旋转</strong>。下面的推导可以作为可选进阶。</p>
+<h3>先想象一根跟着转子转的磁链箭头</h3>
+<p>PMSM 是 <em>Permanent Magnet Synchronous Motor</em>，即<strong>永磁同步电机</strong>。仍约定 <strong>+d 沿转子永磁体磁链方向，+q 在 +d 逆时针 \(90^\circ\)</strong>。</p>
+<p>假设没有定子电流，转子却在转。站在转子上看，永磁体磁链一直指向 +d，大小也不变；站在定子上看，同一根箭头的<strong>方向在变</strong>，定子绕组因此会感应出电压。这就是本期的关键：<strong>dq 分量恒定，不代表磁链矢量在定子眼里恒定。</strong></p>
+<h3>从固定坐标推到旋转坐标</h3>
+<p>在固定的 αβ 坐标里，定子电压等于电阻压降加上磁链变化产生的电压：</p>
+<p>\[
+\boldsymbol v=R_s\boldsymbol i+
+\left.\frac{\mathrm d\boldsymbol\psi}{\mathrm dt}\right|_{\text{定子}}
+\]</p>
+<p>其中 \(R_s\) 是定子每相电阻（\(\Omega\)），电流用 A，磁链用 Wb，电压用 V。把磁链写成 dq 两个分量：</p>
+<p>\[
+\boldsymbol\psi=\psi_d\boldsymbol e_d+\psi_q\boldsymbol e_q
+\]</p>
+<p>求导时，除了 \(\psi_d,\psi_q\) 的大小可能变化，两个方向 \(\boldsymbol e_d,\boldsymbol e_q\) 也在转。设电角速度为 \(\omega_e=\mathrm d\theta_e/\mathrm dt\)，单位是电弧度每秒。想象坐标架逆时针转一小步：</p>
+<ul>
+<li>+d 箭头的尖端朝 <strong>+q</strong> 移，所以 \(\dot{\boldsymbol e}_d=\omega_e\boldsymbol e_q\)。</li>
+<li>+q 箭头的尖端朝 <strong>−d</strong> 移，所以 \(\dot{\boldsymbol e}_q=-\omega_e\boldsymbol e_d\)。</li>
+</ul>
+<p>于是，磁链变化在 d、q 两轴上的分量分别是 \(\dot\psi_d-\omega_e\psi_q\) 和 \(\dot\psi_q+\omega_e\psi_d\)。加上电阻压降，就得到：</p>
+<p>\[
+\boxed{
+\begin{aligned}
+v_d&amp;=R_s i_d+\dot\psi_d-\omega_e\psi_q\\
+v_q&amp;=R_s i_q+\dot\psi_q+\omega_e\psi_d
+\end{aligned}}
+\]</p>
+<p>在线性、忽略磁饱和的简化模型中，取 \(L_d,L_q\) 为常数、永磁体磁链 \(\psi_f\) 恒定：</p>
+<p>\[
+\psi_d=L_d i_d+\psi_f,\qquad \psi_q=L_q i_q
+\]</p>
+<p>所以每轴电压可以分成三部分：</p>
+<table>
+<thead>
+<tr>
+<th>电压来源</th>
+<th style="text-align: right;">d 轴</th>
+<th style="text-align: right;">q 轴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电阻压降</td>
+<td style="text-align: right;">\(R_s i_d\)</td>
+<td style="text-align: right;">\(R_s i_q\)</td>
+</tr>
+<tr>
+<td>电流变化所需的电压</td>
+<td style="text-align: right;">\(L_d\dot i_d\)</td>
+<td style="text-align: right;">\(L_q\dot i_q\)</td>
+</tr>
+<tr>
+<td>磁链随坐标架旋转产生的电压</td>
+<td style="text-align: right;">\(-\omega_e L_q i_q\)</td>
+<td style="text-align: right;">\(+\omega_e(L_d i_d+\psi_f)\)</td>
+</tr>
+</tbody>
+</table>
+<p>这也解释了一个容易反直觉的结果：<strong>即使 \(i_d=0\)，只要转子在转且 \(i_q\ne0\)，维持 \(i_d=0\) 仍可能需要非零的 \(v_d\)。</strong></p>
+<h3>小练习：维持 3 A，需要多少电压？</h3>
+<p>以下是教学示例。某台 <strong>4 对极</strong>电机的机械角速度为 \(50\,\mathrm{rad/s}\)，\(R_s=0.5\,\Omega\)、\(L_q=2\,\mathrm{mH}\)、\(\psi_f=0.04\,\mathrm{Wb}\)。希望在这个转速下保持 \(i_d=0,\ i_q=3\,\mathrm A\) 恒定。</p>
+<p>先算电角速度，再求 \(v_d,v_q\)。提示：两轴的电流变化率都为零。</p>
+<p><strong>参考解析</strong></p>
+<p>\[
+\omega_e=p\omega_m=4\times50=200\,\mathrm{rad/s}
+\]</p>
+<p>\[
+v_d=-200\times0.002\times3=\boxed{-1.2\,\mathrm V}
+\]</p>
+<p>\[
+v_q=0.5\times3+200\times0.04
+=\underbrace{1.5}_{\text{电阻压降}}+\underbrace{8}_{\text{永磁体反电动势}}
+=\boxed{9.5\,\mathrm V}
+\]</p>
+<p><strong>合理性检查：</strong>如果把转速改成零，同时保持同样的恒定电流，旋转项都消失，得到 \(v_d=0,\ v_q=1.5\,\mathrm V\)。此时只需维持电阻压降。</p>
+<p>常见错误：</p>
+<ul>
+<li><strong>把电流恒定当成磁链不变。</strong> 电流恒定让 \(L\dot i\) 为零，但旋转项仍可能存在。</li>
+<li><strong>把机械角速度直接代入。</strong> 本例必须先乘极对数 \(p=4\)。</li>
+<li><strong>以为 \(i_d=0\) 就没有 d 轴磁链。</strong> 永磁体仍提供 \(\psi_f\)，它在旋转时会贡献 q 轴反电动势。</li>
+</ul>
+<p>工程上，电流 PI 调的是<strong>电压</strong>。转速升高时，即使电流目标不变，维持该电流所需的电压也会变。后面学电流环时，可以用这个模型把电阻、电感的作用与转速带来的耦合项分开看。</p>
+<p><strong>最后自测：</strong>保持本例的转速与正转方向，但令 \(i_d=i_q=0\)。此时 \(v_d,v_q\) 各是多少？哪一项还在？</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/08/math-f897a985aed3/">较新：11 月 8 日｜考研数学一短练：反常积分复习与二阶方程重根</a><br><a href="/2026/11/06/math-96dda740bff3/">较早：11 月 6 日｜今日短练：一阶方程复习与二阶方程入门</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

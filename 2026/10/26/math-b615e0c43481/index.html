@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 26 日｜第 11 组：可微判定与多元复合函数求导 今天共 3 道自编题，建议用时 23 分钟 。先复习昨天的“偏导存在与可微”，再练习链式法则，最后结合 3 天前的对数积分。 先做题 1．概念复习：用定义判断可微｜6 分钟 设 \[ f(x,y)= \be"><meta name="theme-color" content="#f9fafb"><title>10 月 26 日｜第 11 组：可微判定与多元复合函数求导 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/26/math-b615e0c43481/"><meta property="og:title" content="10 月 26 日｜第 11 组：可微判定与多元复合函数求导 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 26 日｜第 11 组：可微判定与多元复合函数求导 今天共 3 道自编题，建议用时 23 分钟 。先复习昨天的“偏导存在与可微”，再练习链式法则，最后结合 3 天前的对数积分。 先做题 1．概念复习：用定义判断可微｜6 分钟 设 \[ f(x,y)= \be"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/26/math-b615e0c43481/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 26 日｜第 11 组：可微判定与多元复合函数求导</h1><p class="article-meta"><time datetime="2026-10-26">2026-10-26</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 26 日｜第 11 组：可微判定与多元复合函数求导</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>23 分钟</strong>。先复习昨天的“偏导存在与可微”，再练习链式法则，最后结合 3 天前的对数积分。</p>
+<h3>先做题</h3>
+<p><strong>1．概念复习：用定义判断可微｜6 分钟</strong></p>
+<p>设
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{x^2y}{\sqrt{x^2+y^2}},&amp;(x,y)\ne(0,0),\\
+0,&amp;(x,y)=(0,0).
+\end{cases}
+\]</p>
+<p>求 \(f_x(0,0),f_y(0,0)\)，并用可微的定义判断 \(f\) 在原点是否可微。</p>
+<p><strong>2．计算方法：复合函数的二阶导数｜7 分钟</strong></p>
+<p>设
+\[
+z=f(u,v),\qquad u=x+y,\quad v=xy,
+\]
+其中 \(f\) 具有连续二阶偏导数。</p>
+<p>（1）求 \(z_x\)。<br />
+（2）求 \(z_{xy}\)，用 \(f\) 的偏导数表示，并注明这些偏导数的取值点。</p>
+<p><strong>3．典型综合：变上限积分与全微分｜10 分钟</strong></p>
+<p>设
+\[
+G(x,y)=\int_0^{xy}\ln(1+t)\,dt,\qquad xy&gt;-1.
+\]</p>
+<p>（1）求 \(G_x,G_y\)。<br />
+（2）求 \(G_{xy}(1,1)\)。<br />
+（3）求 \(G(1,1)\)，并写出 \(G\) 在 \((1,1)\) 处的全微分。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>沿坐标轴有 \(f(h,0)=f(0,k)=0\)，所以由定义，
+\[
+\boxed{f_x(0,0)=f_y(0,0)=0}.
+\]</p>
+<p>记 \(r=\sqrt{x^2+y^2}\)。原点处可微需要检验
+\[
+\lim_{(x,y)\to(0,0)}
+\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{r}=0.
+\]
+本题等价于检验 \(f(x,y)/r\)。对 \(r&gt;0\)，
+\[
+\left|\frac{f(x,y)}r\right|
+=\frac{x^2|y|}{x^2+y^2}
+\le |y|\le r\to0.
+\]
+因此
+\[
+\boxed{f\text{ 在原点可微，且 }df|_{(0,0)}=0}.
+\]</p>
+<p><strong>关键公式与条件：</strong>二元函数在一点可微，指增量可以表示为
+\[
+\Delta f=A\Delta x+B\Delta y+o(r),
+\quad r=\sqrt{(\Delta x)^2+(\Delta y)^2}.
+\]
+此时 \(A=f_x,\ B=f_y\)。</p>
+<p><strong>常见错误：</strong>仅凭两个偏导数存在就判定可微；或只验证 \(f(x,y)\to0\)，遗漏可微定义中还要除以 \(r\)。</p>
+<p><strong>自查：</strong>你检验的是余项除以距离后的极限吗？估计是否适用于所有趋近路径？</p>
+<p><strong>第 2 题</strong></p>
+<p>（1）由链式法则，
+\[
+z_x=f_u u_x+f_v v_x
+=\boxed{f_u+yf_v}.
+\]</p>
+<p>（2）继续对 \(y\) 求偏导。注意 \(f_u,f_v\) 都通过 \(u,v\) 依赖于 \(y\)：
+\[
+\frac{\partial f_u}{\partial y}
+=f_{uu}u_y+f_{uv}v_y
+=f_{uu}+xf_{uv},
+\]
+\[
+\frac{\partial(yf_v)}{\partial y}
+=f_v+y(f_{vu}u_y+f_{vv}v_y)
+=f_v+yf_{vu}+xyf_{vv}.
+\]
+由于二阶偏导连续，\(f_{vu}=f_{uv}\)，故
+\[
+\boxed{z_{xy}
+=f_{uu}+(x+y)f_{uv}+xyf_{vv}+f_v}.
+\]
+以上 \(f\) 的各偏导数均在
+\[
+\boxed{(u,v)=(x+y,xy)}
+\]
+处取值。</p>
+<p><strong>关键公式：</strong>
+\[
+z_x=f_u u_x+f_v v_x.
+\]
+继续求导时，每个复合函数项都要再次使用链式法则，外部系数也要使用乘积法则。</p>
+<p><strong>常见错误：</strong>将 \(f_u,f_v\) 当成常数；对 \(yf_v\) 求导时遗漏单独的 \(f_v\) 项。</p>
+<p><strong>自查：</strong>令 \(f(u,v)=v\)，则 \(z=xy\)，应有 \(z_{xy}=1\)；你的公式能否得到这一结果？</p>
+<p><strong>第 3 题</strong></p>
+<p>（1）令
+\[
+H(s)=\int_0^s\ln(1+t)\,dt,\qquad s&gt;-1.
+\]
+由微积分基本定理，
+\[
+H&#x27;(s)=\ln(1+s).
+\]
+因为 \(G(x,y)=H(xy)\)，所以
+\[
+\boxed{G_x=y\ln(1+xy)},\qquad
+\boxed{G_y=x\ln(1+xy)}.
+\]</p>
+<p>（2）对 \(G_x\) 关于 \(y\) 求导：
+\[
+G_{xy}
+=\ln(1+xy)+y\frac{x}{1+xy}.
+\]
+代入 \((1,1)\)，得
+\[
+\boxed{G_{xy}(1,1)=\ln2+\frac12}.
+\]</p>
+<p>（3）利用分部积分，
+\[
+\int\ln(1+t)\,dt
+=(1+t)\ln(1+t)-(1+t)+C.
+\]
+因此
+\[
+G(1,1)=\int_0^1\ln(1+t)\,dt
+=\boxed{2\ln2-1}.
+\]</p>
+<p>在 \((1,1)\) 附近，一阶偏导数连续，故 \(G\) 可微。由
+\[
+G_x(1,1)=G_y(1,1)=\ln2,
+\]
+得到
+\[
+\boxed{dG|_{(1,1)}=\ln2\,dx+\ln2\,dy}.
+\]</p>
+<p><strong>关键条件：</strong>\(xy&gt;-1\) 保证从 \(0\) 到 \(xy\) 的积分路径上 \(\ln(1+t)\) 有定义且连续，因此可以使用变上限积分求导公式。</p>
+<p><strong>常见错误：</strong>求 \(G_x\) 时漏乘上限对 \(x\) 的偏导数 \(y\)；求 \(G_{xy}\) 时遗漏乘积求导产生的对数项。</p>
+<p><strong>自查：</strong>函数值与全微分是否区分清楚？全微分的系数应为偏导数值，而不是函数值。</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，写出二元函数可微的余项条件，并口述“多元复合函数二次求导为什么容易漏项”。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/27/math-75f9545ed723/">较新：10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值</a><br><a href="/2026/10/25/math-2143a1564f9c/">较早：10 月 25 日｜第 10 组：反常积分巩固与多元微分入门</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

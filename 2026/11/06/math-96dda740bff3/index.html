@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 6 日｜今日短练：一阶方程复习与二阶方程入门 共 3 道自编题，建议用时 23 分钟 。先复习昨天的积分因子，再学习二阶常系数线性微分方程。 先做题 1．间隔复习：先化为标准形式｜6 分钟 求初值问题 \[ xy&#x27;+y=x^2,\qquad x&gt;0,\qqu"><meta name="theme-color" content="#f9fafb"><title>11 月 6 日｜今日短练：一阶方程复习与二阶方程入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/06/math-96dda740bff3/"><meta property="og:title" content="11 月 6 日｜今日短练：一阶方程复习与二阶方程入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 6 日｜今日短练：一阶方程复习与二阶方程入门 共 3 道自编题，建议用时 23 分钟 。先复习昨天的积分因子，再学习二阶常系数线性微分方程。 先做题 1．间隔复习：先化为标准形式｜6 分钟 求初值问题 \[ xy&#x27;+y=x^2,\qquad x&gt;0,\qqu"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/06/math-96dda740bff3/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 6 日｜今日短练：一阶方程复习与二阶方程入门</h1><p class="article-meta"><time datetime="2026-11-06">2026-11-06</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 6 日｜今日短练：一阶方程复习与二阶方程入门</strong></p>
+<p>共 3 道自编题，建议用时 <strong>23 分钟</strong>。先复习昨天的积分因子，再学习二阶常系数线性微分方程。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：先化为标准形式｜6 分钟</strong></p>
+<p>求初值问题
+\[
+xy&#x27;+y=x^2,\qquad x&gt;0,\qquad y(1)=2
+\]
+的解，并说明为什么题设要限定求解区间。</p>
+<p><strong>2．基本方法：二阶齐次方程｜7 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;-3y&#x27;+2y=0,\qquad y(0)=0,\quad y&#x27;(0)=1
+\]
+的解。</p>
+<p><strong>3．典型题型：非齐次方程中的共振｜10 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;&#x27;-3y&#x27;+2y=e^x,\qquad y(0)=0,\quad y&#x27;(0)=0
+\]
+的解。说明为什么不能直接设特解为 \(Ae^x\)。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>因为 \(x&gt;0\)，可先除以 \(x\)，化为标准形式：
+\[
+y&#x27;+\frac1x y=x.
+\]
+积分因子为
+\[
+\mu(x)=e^{\int(1/x)\,dx}=x.
+\]
+乘以积分因子后，
+\[
+(xy)&#x27;=x^2.
+\]
+积分得
+\[
+xy=\frac{x^3}{3}+C,
+\qquad
+y=\frac{x^2}{3}+\frac Cx.
+\]
+由 \(y(1)=2\)，得 \(C=\frac53\)，所以
+\[
+\boxed{y=\frac{x^2}{3}+\frac5{3x},\quad x&gt;0}.
+\]</p>
+<p>也可直接观察原方程左侧就是 \((xy)&#x27;\)。</p>
+<p>限定区间是因为标准形式中的 \(1/x\) 在零点无定义，所得解也在零点发散。包含初值点 \(x=1\) 的最大求解区间为 \((0,+\infty)\)。</p>
+<p><strong>关键公式与条件：</strong>
+\[
+y&#x27;+P(x)y=Q(x),\qquad
+\mu=e^{\int P(x)\,dx}.
+\]
+应先将 \(y&#x27;\) 的系数化为 \(1\)，并在系数连续的区间上求解。</p>
+<p><strong>常见错误：</strong>未除以 \(x\)，就把原方程中的 \(y\) 系数 \(1\) 当成 \(P(x)\)，误用积分因子 \(e^x\)。</p>
+<p><strong>自查：</strong>你的答案是否满足 \(y(1)=2\)？计算 \((xy)&#x27;\) 是否得到 \(x^2\)？</p>
+<p><strong>第 2 题</strong></p>
+<p>设试探解 \(y=e^{rx}\)，代入得到特征方程
+\[
+r^2-3r+2=0,
+\]
+即
+\[
+(r-1)(r-2)=0.
+\]
+两个不同实根为 \(r_1=1,\ r_2=2\)，所以通解为
+\[
+y=C_1e^x+C_2e^{2x}.
+\]
+求导：
+\[
+y&#x27;=C_1e^x+2C_2e^{2x}.
+\]
+代入初值：
+\[
+C_1+C_2=0,\qquad C_1+2C_2=1.
+\]
+解得 \(C_1=-1,\ C_2=1\)，故
+\[
+\boxed{y=e^{2x}-e^x}.
+\]</p>
+<p><strong>关键公式：</strong>二阶常系数齐次方程
+\[
+y&#x27;&#x27;+ay&#x27;+by=0
+\]
+的特征方程为 \(r^2+ar+b=0\)。若有两个不同实根，通解为两个指数解的线性组合。</p>
+<p><strong>常见错误：</strong>特征方程系数符号写错；对 \(e^{2x}\) 求导时漏乘 \(2\)。</p>
+<p><strong>自查：</strong>两个初值是否分别满足？二阶方程的通解是否保留了两个独立常数？</p>
+<p><strong>第 3 题</strong></p>
+<p>对应齐次方程与第 2 题相同，因此
+\[
+y_h=C_1e^x+C_2e^{2x}.
+\]</p>
+<p>若设特解 \(y_p=Ae^x\)，它本身就是齐次方程的解，代入左侧只能得到 \(0\)，无法产生右侧的 \(e^x\)。</p>
+<p>因为 \(r=1\) 是特征方程的<strong>单根</strong>，改设
+\[
+y_p=Axe^x.
+\]
+计算
+\[
+y_p&#x27;=A(x+1)e^x,\qquad
+y_p&#x27;&#x27;=A(x+2)e^x.
+\]
+代入原方程：
+\[
+y_p&#x27;&#x27;-3y_p&#x27;+2y_p
+=A[(x+2)-3(x+1)+2x]e^x
+=-Ae^x.
+\]
+因此 \(A=-1\)，得到
+\[
+y=C_1e^x+C_2e^{2x}-xe^x.
+\]</p>
+<p>由 \(y(0)=0\)，有
+\[
+C_1+C_2=0.
+\]
+由
+\[
+y&#x27;=C_1e^x+2C_2e^{2x}-(x+1)e^x
+\]
+及 \(y&#x27;(0)=0\)，有
+\[
+C_1+2C_2-1=0.
+\]
+解得 \(C_1=-1,\ C_2=1\)，所以
+\[
+\boxed{y=e^{2x}-(1+x)e^x}.
+\]</p>
+<p><strong>关键方法：</strong>当右端为 \(e^{\lambda x}\) 时，若 \(\lambda\) 是特征方程的 \(k\) 重根，可设特解为
+\[
+y_p=Ax^ke^{\lambda x}.
+\]
+其中不是特征根时取 \(k=0\)，单根取 \(k=1\)，二重根取 \(k=2\)。</p>
+<p><strong>常见错误：</strong>特解与齐次解重复；只求出特解，忘记加齐次通解；把单根误按二重根处理。</p>
+<p><strong>自查：</strong>特解代回后是否恰好产生 \(e^x\)？最终解是否同时满足两个零初值？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，写出“标准化—积分因子”的步骤，再解释非齐次方程为什么要检查试设特解是否与齐次解重复。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/08/motor-44f6e819c9f7/">较新：PMSM 的 dq 电压方程——为什么电流不变，电机转起来后仍需要额外电压？</a><br><a href="/2026/11/05/math-26a34b0bd21e/">较早：11 月 5 日｜今日短练：积分复习与一阶微分方程入门</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

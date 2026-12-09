@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛 共 3 道自编题，建议用时 22 分钟 。第 1 题回顾约两周前的积分次序选择；后两题练习幂级数求和及泰勒展开判敛。 先做题 1．间隔复习：选择方便的积分次序｜5 分钟 设 \[ D=\{(x,y):0\"><meta name="theme-color" content="#f9fafb"><title>11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/16/math-d57470c9dd88/"><meta property="og:title" content="11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛 共 3 道自编题，建议用时 22 分钟 。第 1 题回顾约两周前的积分次序选择；后两题练习幂级数求和及泰勒展开判敛。 先做题 1．间隔复习：选择方便的积分次序｜5 分钟 设 \[ D=\{(x,y):0\"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/16/math-d57470c9dd88/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛</h1><p class="article-meta"><time datetime="2026-11-16">2026-11-16</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 16 日｜考研数学一短练：二重积分回顾与级数综合判敛</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。第 1 题回顾约两周前的积分次序选择；后两题练习幂级数求和及泰勒展开判敛。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：选择方便的积分次序｜5 分钟</strong></p>
+<p>设
+\[
+D=\{(x,y):0\le y\le x\le1\}.
+\]
+计算
+\[
+I=\iint_D e^{x^2}\,dA.
+\]</p>
+<p>要求写出两种积分次序，并说明哪一种更方便。</p>
+<p><strong>2．计算方法：幂级数逐项求导｜7 分钟</strong></p>
+<p>当 \(|x|&lt;1\) 时，求
+\[
+S(x)=\sum_{n=1}^{\infty}n(n+1)x^n
+\]
+的和函数，并计算
+\[
+\sum_{n=1}^{\infty}\frac{n(n+1)}{2^n}.
+\]</p>
+<p><strong>3．典型题型：含参级数判敛｜10 分钟</strong></p>
+<p>求实数 \(a\)，使级数
+\[
+\sum_{n=1}^{\infty}
+n\left[
+\ln\left(1+\frac1n\right)-\frac1n+\frac{a}{n^2}
+\right]
+\]
+收敛，并判断此时级数是否绝对收敛。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>区域可以写成两种形式：
+\[
+0\le x\le1,\quad 0\le y\le x,
+\]
+或
+\[
+0\le y\le1,\quad y\le x\le1.
+\]</p>
+<p>因此
+\[
+I=\int_0^1dx\int_0^xe^{x^2}\,dy
+=\int_0^1dy\int_y^1e^{x^2}\,dx.
+\]</p>
+<p>第一种次序更方便，因为内层对 \(y\) 积分时，\(e^{x^2}\) 是常数：
+\[
+I=\int_0^1xe^{x^2}\,dx.
+\]
+令 \(u=x^2\)，则 \(du=2x\,dx\)，所以
+\[
+\boxed{I=\frac12\int_0^1e^u\,du=\frac{e-1}{2}}.
+\]</p>
+<p>第二种次序要求先计算 \(\int e^{x^2}dx\)，它没有初等函数形式的原函数。</p>
+<p><strong>关键方法：</strong>写出两种次序后，应根据被积函数选择更容易完成内层积分的一种。</p>
+<p><strong>常见错误：</strong>把区域误写成 \(0\le x,y\le1\)，扩大成正方形；或认为某个内层积分没有初等原函数，整个二重积分就无法计算。</p>
+<p><strong>自查：</strong>固定 \(x\) 后，竖直线段的长度是否为 \(x\)？</p>
+<hr />
+<p><strong>第 2 题</strong></p>
+<p>从等比级数出发：
+\[
+\sum_{n=0}^{\infty}x^n=\frac1{1-x},\qquad |x|&lt;1.
+\]
+逐项求导：
+\[
+\sum_{n=1}^{\infty}nx^{n-1}=\frac1{(1-x)^2}.
+\]
+两边乘以 \(x\)：
+\[
+\sum_{n=1}^{\infty}nx^n=\frac{x}{(1-x)^2}.
+\]</p>
+<p>再次求导：
+\[
+\sum_{n=1}^{\infty}n^2x^{n-1}
+=\frac{1+x}{(1-x)^3}.
+\]
+再乘 \(x\)：
+\[
+\sum_{n=1}^{\infty}n^2x^n
+=\frac{x(1+x)}{(1-x)^3}.
+\]</p>
+<p>由于 \(n(n+1)=n^2+n\)，所以
+\[
+\begin{aligned}
+S(x)
+&amp;=\frac{x(1+x)}{(1-x)^3}
++\frac{x}{(1-x)^2}\\
+&amp;=\boxed{\frac{2x}{(1-x)^3}}.
+\end{aligned}
+\]</p>
+<p>取 \(x=\frac12\)，得到
+\[
+\boxed{
+\sum_{n=1}^{\infty}\frac{n(n+1)}{2^n}
+=\frac{2\cdot\frac12}{(1-\frac12)^3}=8}.
+\]</p>
+<p><strong>关键条件：</strong>幂级数在收敛区间内部可以逐项求导，求导后的收敛半径不变；端点仍需另行判断。</p>
+<p><strong>常见错误：</strong>逐项求导后忘记幂次变成 \(x^{n-1}\)；或把 \(n(n+1)\) 误写成 \(n^2+1\)。</p>
+<p><strong>自查：</strong>代入较小的正数 \(x\) 时，和函数应为正；展开和函数的前两项是否为 \(2x+6x^2+\cdots\)？</p>
+<hr />
+<p><strong>第 3 题</strong></p>
+<p>使用泰勒展开：
+\[
+\ln(1+t)
+=t-\frac{t^2}{2}+\frac{t^3}{3}
++O(t^4),\qquad t\to0.
+\]
+取 \(t=1/n\)，得到
+\[
+\ln\left(1+\frac1n\right)
+=\frac1n-\frac1{2n^2}
++\frac1{3n^3}
++O\left(\frac1{n^4}\right).
+\]</p>
+<p>因此原级数的通项为
+\[
+\begin{aligned}
+u_n
+&amp;=n\left[
+\frac{a-\frac12}{n^2}
++\frac1{3n^3}
++O\left(\frac1{n^4}\right)
+\right]\\
+&amp;=\frac{a-\frac12}{n}
++\frac1{3n^2}
++O\left(\frac1{n^3}\right).
+\end{aligned}
+\]</p>
+<p>若 \(a\ne\frac12\)，则
+\[
+\lim_{n\to\infty}\frac{u_n}{1/n}
+=a-\frac12\ne0.
+\]
+通项最终与非零常数倍的 \(1/n\) 同阶，其部分和会像调和级数一样发散。因此收敛必须满足
+\[
+a=\frac12.
+\]</p>
+<p>取 \(a=\frac12\) 后，
+\[
+u_n=\frac1{3n^2}+O\left(\frac1{n^3}\right).
+\]
+于是
+\[
+\lim_{n\to\infty}\frac{|u_n|}{1/n^2}=\frac13.
+\]
+由极限比较判别法，\(\sum|u_n|\) 收敛。因此
+\[
+\boxed{a=\frac12},
+\qquad
+\boxed{\text{此时级数绝对收敛}}.
+\]</p>
+<p><strong>关键方法：</strong>含参级数中，如果展开后出现 \(1/n\) 项，通常必须使它的系数为零；消去临界发散项后，再判断剩余高阶项。</p>
+<p><strong>常见错误：</strong>只检查 \(u_n\to0\)。即使 \(a\ne\frac12\)，通项仍趋于零，但其主要部分是 \(1/n\)，级数依旧发散。</p>
+<p><strong>自查：</strong>你是否先消除了 \(1/n\) 项，再用 \(1/n^2\) 判断绝对收敛？</p>
+<hr />
+<p>主动回忆：遮住解析，写出 \(\ln(1+t)\) 的前三阶展开，并解释为什么第 3 题中“通项趋于零”不足以保证级数收敛。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/17/math-5239315da3f5/">较新：11 月 17 日｜考研数学一短练：正项级数判别法</a><br><a href="/2026/11/15/math-380f1798752a/">较早：11 月 15 日｜考研数学一短练：幂级数端点与泰勒展开的阶数</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

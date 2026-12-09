@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 10 日｜考研数学一短练：数项级数入门 共 3 道自编题，建议用时 22 分钟 。今天从定积分的“取极限”过渡到级数的“部分和取极限”，最后用之前练过的泰勒展开判断级数敛散性。 先做题 1．基本概念：部分和与裂项相消｜5 分钟 判断级数 \[ \sum_{n"><meta name="theme-color" content="#f9fafb"><title>11 月 10 日｜考研数学一短练：数项级数入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/10/math-d83466bd4aa5/"><meta property="og:title" content="11 月 10 日｜考研数学一短练：数项级数入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 10 日｜考研数学一短练：数项级数入门 共 3 道自编题，建议用时 22 分钟 。今天从定积分的“取极限”过渡到级数的“部分和取极限”，最后用之前练过的泰勒展开判断级数敛散性。 先做题 1．基本概念：部分和与裂项相消｜5 分钟 判断级数 \[ \sum_{n"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/10/math-d83466bd4aa5/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 10 日｜考研数学一短练：数项级数入门</h1><p class="article-meta"><time datetime="2026-11-10">2026-11-10</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 10 日｜考研数学一短练：数项级数入门</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。今天从定积分的“取极限”过渡到级数的“部分和取极限”，最后用之前练过的泰勒展开判断级数敛散性。</p>
+<h3>先做题</h3>
+<p><strong>1．基本概念：部分和与裂项相消｜5 分钟</strong></p>
+<p>判断级数
+\[
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}
+\]
+是否收敛；若收敛，求其和。要求先写出前 \(N\) 项的部分和。</p>
+<p><strong>2．计算方法：含参数的等比级数｜7 分钟</strong></p>
+<p>讨论实数 \(a\) 取何值时，级数
+\[
+\sum_{n=1}^{\infty}(a-1)^n
+\]
+收敛。收敛时求其和，并分别说明 \(a=0\) 和 \(a=2\) 时为什么发散。</p>
+<p><strong>3．典型题型：用泰勒展开比较级数｜10 分钟</strong></p>
+<p>分别判断下列两个级数的敛散性；若收敛，说明是否绝对收敛：
+\[
+\text{（甲）}\quad \sum_{n=1}^{\infty}\ln\left(1+\frac1n\right),
+\qquad
+\text{（乙）}\quad \sum_{n=1}^{\infty}
+\left[\ln\left(1+\frac1n\right)-\frac1n\right].
+\]</p>
+<hr />
+<p><strong>先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>先裂项：
+\[
+\frac1{n(n+1)}=\frac1n-\frac1{n+1}.
+\]
+前 \(N\) 项相加时，中间项两两抵消：
+\[
+S_N=\left(1-\frac12\right)+\left(\frac12-\frac13\right)
++\cdots+\left(\frac1N-\frac1{N+1}\right)
+=1-\frac1{N+1}.
+\]
+所以 \(\lim_{N\to\infty}S_N=1\)，级数<strong>收敛，和为 \(\boxed{1}\)</strong>。</p>
+<p><strong>关键概念：</strong>级数 \(\sum u_n\) 收敛，是指部分和 \(S_N=\sum_{n=1}^N u_n\) 有有限极限。若级数收敛，则 \(u_n=S_n-S_{n-1}\to0\)；反过来不成立。</p>
+<p><strong>常见错误与自查：</strong>把最后剩下的项写成 \(-1/N\)。取 \(N=1\) 检验：你的部分和公式能否给出首项 \(1/2\)？</p>
+<p><strong>第 2 题</strong></p>
+<p>令 \(q=a-1\)。当 \(q\ne1\) 时，
+\[
+S_N=\sum_{n=1}^N q^n=\frac{q(1-q^N)}{1-q}.
+\]
+若 \(|q|&lt;1\)，则 \(q^N\to0\)，所以
+\[
+\boxed{0&lt;a&lt;2,\qquad \sum_{n=1}^{\infty}(a-1)^n=\frac{a-1}{2-a}}.
+\]</p>
+<p>若 \(|q|\ge1\)，通项 \(q^n\) 不趋于零，级数发散。具体来说：</p>
+<ul>
+<li>\(a=0\) 时，\(q=-1\)，部分和在 \(-1\) 和 \(0\) 之间交替。</li>
+<li>\(a=2\) 时，\(q=1\)，部分和为 \(N\)，趋于 \(+\infty\)。</li>
+</ul>
+<p><strong>关键公式与条件：</strong>从 \(n=1\) 开始的等比级数在 \(|q|&lt;1\) 时和为 \(q/(1-q)\)。如果从 \(n=0\) 开始，还要多加首项 \(1\)。</p>
+<p><strong>常见错误与自查：</strong>直接套用 \(1/(1-q)\)。取 \(a=1\)，原级数每项都是零，你的求和公式也应给出零。</p>
+<p><strong>第 3 题</strong></p>
+<p><strong>（甲）发散。</strong>因为
+\[
+\lim_{n\to\infty}\frac{\ln(1+1/n)}{1/n}=1,
+\]
+且分子、分母都为正，由极限比较判别法，它与调和级数 \(\sum 1/n\) 同敛散，所以发散。也可以直接检查部分和：
+\[
+\sum_{n=1}^N\ln\left(1+\frac1n\right)
+=\sum_{n=1}^N[\ln(n+1)-\ln n]
+=\ln(N+1)\to+\infty.
+\]</p>
+<p><strong>（乙）绝对收敛。</strong>之前练过的二阶展开是
+\[
+\ln(1+t)=t-\frac{t^2}{2}+o(t^2),\qquad t\to0.
+\]
+取 \(t=1/n\)，一阶项抵消，得到
+\[
+\ln\left(1+\frac1n\right)-\frac1n
+=-\frac1{2n^2}+o\left(\frac1{n^2}\right).
+\]
+因此
+\[
+\lim_{n\to\infty}
+\frac{\left|\ln(1+1/n)-1/n\right|}{1/n^2}
+=\frac12.
+\]
+由于 \(\sum 1/n^2\) 收敛，乙的绝对值级数也收敛。</p>
+<p><strong>关键公式与条件：</strong>对非负项 \(u_n\) 和正项 \(v_n\)，若 \(u_n/v_n\to L\)，且 \(0&lt;L&lt;\infty\)，则两个级数同敛散。判断绝对收敛时，比较的是 \(|u_n|\)。</p>
+<p><strong>常见错误与自查：</strong>直接用 \(\ln(1+1/n)\sim1/n\) 把乙的通项替换成零。检查你的展开：一阶项抵消后，是否保留了决定敛散性的二阶项？</p>
+<p><strong>主动回忆：</strong>遮住解析，解释“通项趋于零”和“部分和有有限极限”的区别，再默写 \(\ln(1+t)\) 的二阶展开。</p>
+<p>把你的答案或卡住的那一步发来，我会据此安排后续变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/11/math-1d0fccf94e90/">较新：11 月 11 日｜考研数学一短练：交错级数与绝对收敛</a><br><a href="/2026/11/09/math-95bfecb42fb1/">较早：11 月 9 日｜考研数学一短练：复特征根与三角型共振</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

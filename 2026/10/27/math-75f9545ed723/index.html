@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值 今天共 3 道自编题，建议用时 23 分钟 。第 1 题复习昨天的全微分与链式法则，第 2、3 题学习二元函数极值判别，并回顾“驻点未必是极值点”。 先做题 1．概念与计算：方向导数｜6 分钟 设 \[ "><meta name="theme-color" content="#f9fafb"><title>10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/27/math-75f9545ed723/"><meta property="og:title" content="10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值 今天共 3 道自编题，建议用时 23 分钟 。第 1 题复习昨天的全微分与链式法则，第 2、3 题学习二元函数极值判别，并回顾“驻点未必是极值点”。 先做题 1．概念与计算：方向导数｜6 分钟 设 \[ "><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/27/math-75f9545ed723/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值</h1><p class="article-meta"><time datetime="2026-10-27">2026-10-27</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 27 日｜第 12 组：方向导数、梯度与二元函数极值</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>23 分钟</strong>。第 1 题复习昨天的全微分与链式法则，第 2、3 题学习二元函数极值判别，并回顾“驻点未必是极值点”。</p>
+<h3>先做题</h3>
+<p><strong>1．概念与计算：方向导数｜6 分钟</strong></p>
+<p>设
+\[
+f(x,y)=x^2y+e^{xy}.
+\]</p>
+<p>（1）求 \(f\) 在点 \(P=(1,0)\) 处沿向量 \(\boldsymbol v=(3,4)\) 方向的方向导数。<br />
+（2）求该点处方向导数的最大值，以及取得最大值的单位方向向量。</p>
+<p><strong>2．基本方法：寻找并判断极值｜7 分钟</strong></p>
+<p>求函数
+\[
+f(x,y)=x^2+xy+y^2-2x-4y
+\]
+的全部驻点，并判断其是否为极值点；若是，求极值。</p>
+<p><strong>3．典型辨析：二阶判别失效怎么办？｜10 分钟</strong></p>
+<p>分别判断原点是否为下列函数的极值点，并说明理由：
+\[
+g(x,y)=x^4+y^4,
+\qquad
+h(x,y)=x^4-y^4.
+\]</p>
+<p>要求先计算原点处的二阶偏导数，再说明应如何继续判断。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>先计算偏导数：
+\[
+f_x=2xy+ye^{xy},\qquad
+f_y=x^2+xe^{xy}.
+\]
+所以
+\[
+\nabla f(1,0)=(0,2).
+\]</p>
+<p>（1）方向导数使用<strong>单位方向向量</strong>。将 \(\boldsymbol v\) 单位化：
+\[
+\boldsymbol e=\frac{(3,4)}{\sqrt{3^2+4^2}}
+=\left(\frac35,\frac45\right).
+\]
+函数一阶偏导连续，因此可微，方向导数为
+\[
+D_{\boldsymbol e}f(1,0)
+=\nabla f(1,0)\cdot\boldsymbol e
+=0\cdot\frac35+2\cdot\frac45
+=\boxed{\frac85}.
+\]</p>
+<p>（2）对任意单位向量 \(\boldsymbol e\)，由柯西不等式，
+\[
+\nabla f\cdot\boldsymbol e\le\|\nabla f\|=2.
+\]
+当方向与梯度同向时取等号，故
+\[
+\boxed{\text{最大方向导数为 }2,\quad
+\boldsymbol e_{\max}=(0,1)}.
+\]</p>
+<p><strong>关键公式与条件：</strong>函数在该点可微时，
+\[
+D_{\boldsymbol e}f=\nabla f\cdot\boldsymbol e,\qquad \|\boldsymbol e\|=1.
+\]
+梯度非零时，沿梯度方向增长最快，最大方向导数等于梯度的模。</p>
+<p><strong>常见错误：</strong>直接用 \((3,4)\) 点乘梯度，得到 \(8\)，遗漏单位化。</p>
+<p><strong>自查：</strong>你的方向向量长度是否为 \(1\)？所得方向导数是否介于 \(-2\) 与 \(2\) 之间？</p>
+<p><strong>第 2 题</strong></p>
+<p>求驻点，令两个一阶偏导同时为零：
+\[
+f_x=2x+y-2=0,\qquad
+f_y=x+2y-4=0.
+\]
+解得唯一驻点
+\[
+\boxed{(x,y)=(0,2)}.
+\]</p>
+<p>二阶偏导为
+\[
+A=f_{xx}=2,\qquad B=f_{xy}=1,\qquad C=f_{yy}=2.
+\]
+于是
+\[
+AC-B^2=4-1=3&gt;0,\qquad A&gt;0,
+\]
+所以 \((0,2)\) 是严格极小值点，极小值为
+\[
+\boxed{f(0,2)=-4}.
+\]</p>
+<p>还可以配方验证：
+\[
+f(x,y)+4
+=\left(x+\frac{y-2}{2}\right)^2+\frac34(y-2)^2\ge0.
+\]
+等号仅在 \((0,2)\) 成立，因此它也是唯一的全局最小值点；函数向上无界，没有最大值。</p>
+<p><strong>关键公式与条件：</strong>在驻点附近具有连续二阶偏导数时，记
+\[
+\Delta=f_{xx}f_{yy}-f_{xy}^2.
+\]
+若 \(\Delta&gt;0\)，则 \(f_{xx}&gt;0\) 对应严格极小值，\(f_{xx}&lt;0\) 对应严格极大值；若 \(\Delta&lt;0\)，则为鞍点。</p>
+<p><strong>常见错误：</strong>只解 \(f_x=0\)，未同时解 \(f_y=0\)；或将局部极小值直接称为全局最小值，却没有额外论证。</p>
+<p><strong>自查：</strong>是否先确定驻点，再代入二阶判别式？配方能否展开回原式？</p>
+<p><strong>第 3 题</strong></p>
+<p>两个函数在原点的一阶偏导均为零，所以原点都是驻点。</p>
+<p>对 \(g\)，
+\[
+g_{xx}=12x^2,\qquad g_{xy}=0,\qquad g_{yy}=12y^2.
+\]
+对 \(h\)，
+\[
+h_{xx}=12x^2,\qquad h_{xy}=0,\qquad h_{yy}=-12y^2.
+\]
+在原点，以上二阶偏导均为零，因此两个函数都有
+\[
+\Delta=0.
+\]
+此时二阶判别法<strong>不能作出结论</strong>，需要进一步分析函数增量。</p>
+<p>对于 \(g\)，
+\[
+g(x,y)-g(0,0)=x^4+y^4&gt;0
+\quad\bigl((x,y)\ne(0,0)\bigr).
+\]
+因此
+\[
+\boxed{\text{原点是 }g\text{ 的严格极小值点，极小值为 }0}.
+\]</p>
+<p>对于 \(h\)，沿 \(y=0\) 有
+\[
+h(x,0)=x^4&gt;0\quad(x\ne0),
+\]
+沿 \(x=0\) 有
+\[
+h(0,y)=-y^4&lt;0\quad(y\ne0).
+\]
+原点任意小的邻域内，都有比 \(h(0,0)=0\) 大和小的函数值，因此
+\[
+\boxed{\text{原点是 }h\text{ 的鞍点，不是极值点}}.
+\]</p>
+<p><strong>关键方法：</strong>当 \(\Delta=0\) 时，可以尝试配方、比较增量符号或考察不同路径。找到正负两类增量可以否定极值；证明极值则需要控制整个邻域。</p>
+<p><strong>常见错误：</strong>把“判别式为零”理解为“没有极值”；或仅凭某一条路径上函数值为正，就断定取得极小值。</p>
+<p><strong>自查：</strong>你是否区分了“判别法无结论”和“函数没有极值”？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，默写方向导数公式及单位化步骤，再写出二元函数二阶极值判别的三种情况，并说明 \(\Delta=0\) 为什么需要继续分析。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/28/math-e2f3726e4c12/">较新：10 月 28 日｜第 13 组：条件极值与闭区域最值</a><br><a href="/2026/10/26/math-b615e0c43481/">较早：10 月 26 日｜第 11 组：可微判定与多元复合函数求导</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

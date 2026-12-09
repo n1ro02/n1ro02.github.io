@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 本周专题： 角度偏差如何把 q 轴电流“混进”d 轴？ 上期完成情况未知。 你已经讨论过四轴关系和 \(p=4\)，也尝试回答了角度偏差题；本期沿着这个问题巩固，不默认你已掌握全部变换。 先自测：程序角度比真实角度大 \(90^\circ\)，真实 +q 电流会被读成"><meta name="theme-color" content="#f9fafb"><title>角度偏差如何把 q 轴电流“混进”d 轴？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/25/motor-edd2a1115602/"><meta property="og:title" content="角度偏差如何把 q 轴电流“混进”d 轴？ · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 本周专题： 角度偏差如何把 q 轴电流“混进”d 轴？ 上期完成情况未知。 你已经讨论过四轴关系和 \(p=4\)，也尝试回答了角度偏差题；本期沿着这个问题巩固，不默认你已掌握全部变换。 先自测：程序角度比真实角度大 \(90^\circ\)，真实 +q 电流会被读成"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/25/motor-edd2a1115602/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>角度偏差如何把 q 轴电流“混进”d 轴？</h1><p class="article-meta"><time datetime="2026-10-25">2026-10-25</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p>本周专题：<strong>角度偏差如何把 q 轴电流“混进”d 轴？</strong></p>
+<p><strong>上期完成情况未知。</strong> 你已经讨论过四轴关系和 \(p=4\)，也尝试回答了角度偏差题；本期沿着这个问题巩固，不默认你已掌握全部变换。</p>
+<p>先自测：程序角度比真实角度大 \(90^\circ\)，真实 +q 电流会被读成什么？答案是 <strong>程序 +d</strong>。如果这个方向还不直观，可以先回看上一张叠轴图；下面的推导作为可选进阶。</p>
+<p><strong>1．核心概念：电流没变，观察方向变了</strong></p>
+<p>真实 dq 坐标跟随转子磁链；程序用估计角建立另一套坐标，记为 \(\hat d,\hat q\)。帽子表示“程序估计或计算得到的量”。</p>
+<p>定义<strong>电角度误差</strong>：</p>
+<p>\[
+\boxed{\Delta\theta=\hat\theta_e-\theta_e}
+\]</p>
+<p>正误差表示程序坐标比真实坐标逆时针超前。仍约定 q 轴在 d 轴逆时针 \(90^\circ\)。</p>
+<p>本期只研究坐标误差造成的读数变化，暂不考虑控制器动作后真实电流的变化。</p>
+<p><strong>2．关键公式推导</strong></p>
+<p>把真实电流写成两个方向的合成：</p>
+<p>\[
+\boldsymbol i=i_d\boldsymbol e_d+i_q\boldsymbol e_q
+\]</p>
+<p>程序的 d 轴比真实 d 轴转过 \(\Delta\theta\)，因此：</p>
+<p>\[
+\boldsymbol e_{\hat d}
+=\cos\Delta\theta\,\boldsymbol e_d
++\sin\Delta\theta\,\boldsymbol e_q
+\]</p>
+<p>将电流投影到程序 d 轴上：</p>
+<p>\[
+\hat i_d=\boldsymbol i\cdot\boldsymbol e_{\hat d}
+\]</p>
+<p>利用单位轴互相垂直，得到：</p>
+<p>\[
+\boxed{\hat i_d=i_d\cos\Delta\theta+i_q\sin\Delta\theta}
+\]</p>
+<p>同理，程序 q 轴方向为：</p>
+<p>\[
+\boldsymbol e_{\hat q}
+=-\sin\Delta\theta\,\boldsymbol e_d
++\cos\Delta\theta\,\boldsymbol e_q
+\]</p>
+<p>所以：</p>
+<p>\[
+\boxed{\hat i_q=-i_d\sin\Delta\theta+i_q\cos\Delta\theta}
+\]</p>
+<p>若真实电流完全沿 +q，即 \(i_d=0,\ i_q=I&gt;0\)，就简化为：</p>
+<p>\[
+\boxed{\hat i_d=I\sin\Delta\theta,\qquad
+\hat i_q=I\cos\Delta\theta}
+\]</p>
+<p>这直接解释了上次的题：误差为 \(+90^\circ\) 时，\(\hat i_d=+I,\ \hat i_q=0\)。</p>
+<p><strong>3．小练习：机械角偏一点，电流读数差多少？</strong></p>
+<p>以下均为教学示例值：</p>
+<ul>
+<li>电机极对数 \(p=4\)；</li>
+<li>机械角估计比真实值大 \(5^\circ\)；</li>
+<li>零点已对齐；</li>
+<li>真实电流 \(i_d=0,\ i_q=3\ \mathrm A\)。</li>
+</ul>
+<p>求电角误差及程序读到的 \(\hat i_d,\hat i_q\)。</p>
+<p>先自己算，再看解析。</p>
+<hr />
+<p><strong>参考解析</strong></p>
+<p>机械角误差需乘极对数：</p>
+<p>\[
+\Delta\theta=4\times5^\circ=20^\circ
+\]</p>
+<p>于是：</p>
+<p>\[
+\hat i_d=3\sin20^\circ\approx
+\boxed{1.026\ \mathrm A}
+\]</p>
+<p>\[
+\hat i_q=3\cos20^\circ\approx
+\boxed{2.819\ \mathrm A}
+\]</p>
+<p><strong>真实 d 轴电流为零，但程序已经读到了约 \(1\ \mathrm A\) 的 d 轴电流。</strong></p>
+<p>合理性检查：坐标旋转不改变矢量长度。</p>
+<p>\[
+\sqrt{\hat i_d^2+\hat i_q^2}\approx3\ \mathrm A
+\]</p>
+<p>也可以自行运行：</p>
+<pre><code class="language-python">import math
+
+p = 4
+mechanical_error_deg = 5
+delta = math.radians(p * mechanical_error_deg)
+
+id_measured = 3 * math.sin(delta)
+iq_measured = 3 * math.cos(delta)
+
+print(f&quot;id = {id_measured:.3f} A&quot;)
+print(f&quot;iq = {iq_measured:.3f} A&quot;)
+print(f&quot;电流矢量长度 = {math.hypot(id_measured, iq_measured):.3f} A&quot;)
+</code></pre>
+<p><strong>4．常见错误与工程联系</strong></p>
+<ul>
+<li><strong>混淆机械角误差与电角误差</strong>：本例的 \(5^\circ\) 要先乘 \(p=4\)。</li>
+<li><strong>把误差定义反过来</strong>：这里始终采用“估计角减真实角”。</li>
+<li><strong>把坐标混合当成电流立即改变</strong>：这里计算的是同一电流在不同坐标里的读数；闭环随后才可能改变实际电流。</li>
+<li><strong>只检查电流长度</strong>：角度用错仍可能保持长度正确，不能据此判定测角正确。</li>
+</ul>
+<p>工程上，电流 PI 使用的正是程序计算的 \(\hat i_d,\hat i_q\)。因此，角度零点、旋转方向和极对数错误，会让控制器依据偏离真实 dq 分量的读数调节电压。</p>
+<p>最后一个检查题：<strong>若电角误差为 \(-20^\circ\)，真实电流仍是 \(i_d=0,\ i_q=3\ \mathrm A\)，程序读到的 d 轴电流是正还是负？</strong></p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/25/math-2143a1564f9c/">较新：10 月 25 日｜第 10 组：反常积分巩固与多元微分入门</a><br><a href="/2026/10/24/math-8cd06a7a342b/">较早：10 月 24 日｜第 9 组：变限积分复习与反常积分入门</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 24 日｜第 9 组：变限积分复习与反常积分入门 今天共 3 道自编题，建议用时 22 分钟 。先复习 3 天前的变限积分求导，再学习反常积分的定义和敛散性。 先做题 1．间隔复习：变限积分与极限｜5 分钟 设 \[ F(x)=\int_0^{\sin x}"><meta name="theme-color" content="#f9fafb"><title>10 月 24 日｜第 9 组：变限积分复习与反常积分入门 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/24/math-8cd06a7a342b/"><meta property="og:title" content="10 月 24 日｜第 9 组：变限积分复习与反常积分入门 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 24 日｜第 9 组：变限积分复习与反常积分入门 今天共 3 道自编题，建议用时 22 分钟 。先复习 3 天前的变限积分求导，再学习反常积分的定义和敛散性。 先做题 1．间隔复习：变限积分与极限｜5 分钟 设 \[ F(x)=\int_0^{\sin x}"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/24/math-8cd06a7a342b/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 24 日｜第 9 组：变限积分复习与反常积分入门</h1><p class="article-meta"><time datetime="2026-10-24">2026-10-24</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 24 日｜第 9 组：变限积分复习与反常积分入门</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>22 分钟</strong>。先复习 3 天前的变限积分求导，再学习反常积分的定义和敛散性。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：变限积分与极限｜5 分钟</strong></p>
+<p>设
+\[
+F(x)=\int_0^{\sin x}e^{t^2}\,dt.
+\]
+求：</p>
+<p>（1）\(F&#x27;(x)\)；<br />
+（2）\(\displaystyle\lim_{x\to0}\frac{F(x)}x\)。</p>
+<p><strong>2．基本概念：无穷区间上的积分｜7 分钟</strong></p>
+<p>讨论反常积分
+\[
+\int_1^{+\infty}\frac1{x^p}\,dx
+\]
+随实数 \(p\) 的敛散性；收敛时求其值。</p>
+<p><strong>3．典型计算：含对数的反常积分｜10 分钟</strong></p>
+<p>计算
+\[
+I=\int_0^1x\ln x\,dx,
+\]
+并说明该积分为什么需要按反常积分处理。</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>（1）被积函数 \(e^{t^2}\) 连续，由变上限积分求导与链式法则，
+\[
+\boxed{F&#x27;(x)=e^{\sin^2x}\cos x}.
+\]</p>
+<p>（2）因为 \(F(0)=0\)，所以题目中的极限就是零点处的导数：
+\[
+\lim_{x\to0}\frac{F(x)}x
+=\lim_{x\to0}\frac{F(x)-F(0)}{x-0}
+=F&#x27;(0)
+=\boxed{1}.
+\]</p>
+<p><strong>关键公式与条件：</strong>若 \(f\) 连续、\(\varphi\) 可导，则
+\[
+\frac{d}{dx}\int_a^{\varphi(x)}f(t)\,dt
+=f(\varphi(x))\varphi&#x27;(x).
+\]</p>
+<p><strong>常见错误：</strong>漏乘 \(\cos x\)；认为必须先求出 \(e^{t^2}\) 的原函数才能解题。</p>
+<p><strong>自查：</strong>是否识别出第（2）问的导数定义？积分上限为负时，公式也仍然适用。</p>
+<p><strong>第 2 题</strong></p>
+<p>按定义，先截断积分区间：
+\[
+\int_1^{+\infty}x^{-p}\,dx
+=\lim_{R\to+\infty}\int_1^R x^{-p}\,dx.
+\]</p>
+<p>当 \(p\ne1\) 时，
+\[
+\int_1^R x^{-p}\,dx
+=\frac{R^{1-p}-1}{1-p}.
+\]</p>
+<ul>
+<li>若 \(p&gt;1\)，则 \(1-p&lt;0\)，\(R^{1-p}\to0\)，积分收敛，且
+  \[
+  \boxed{\int_1^{+\infty}\frac{dx}{x^p}=\frac1{p-1}}.
+  \]</li>
+<li>若 \(p&lt;1\)，则 \(R^{1-p}\to+\infty\)，积分发散。</li>
+</ul>
+<p>当 \(p=1\) 时，应单独计算：
+\[
+\int_1^R\frac{dx}{x}=\ln R\to+\infty,
+\]
+所以也发散。</p>
+<p>综上，
+\[
+\boxed{\text{收敛当且仅当 }p&gt;1}.
+\]</p>
+<p><strong>关键概念：</strong>反常积分收敛，指截断后的正常积分存在<strong>有限极限</strong>。“积分区间无限长”并不必然导致发散。</p>
+<p><strong>常见错误：</strong>只因 \(x^{-p}\to0\) 就判断收敛。例如 \(1/x\to0\)，但其积分仍发散；另一个错误是将 \(p=1\) 代入含 \(1-p\) 的分母。</p>
+<p><strong>自查：</strong>是否单独处理了 \(p=1\)？是否明确检验了极限有限？</p>
+<p><strong>第 3 题</strong></p>
+<p>虽然 \(x\ln x\to0\)，但原表达式在 \(x=0\) 没有定义，因此按反常积分定义，
+\[
+I=\lim_{\varepsilon\to0^+}\int_\varepsilon^1x\ln x\,dx.
+\]
+也可以在零点补定义为 \(0\)，使其连续，再作为正常定积分处理。</p>
+<p>在 \([\varepsilon,1]\) 上分部积分，取
+\[
+u=\ln x,\qquad dv=x\,dx,
+\]
+得到
+\[
+\int x\ln x\,dx
+=\frac{x^2}{2}\ln x-\frac12\int x\,dx
+=\frac{x^2}{2}\ln x-\frac{x^2}{4}+C.
+\]
+于是
+\[
+I=\lim_{\varepsilon\to0^+}
+\left(-\frac14-\frac{\varepsilon^2}{2}\ln\varepsilon
++\frac{\varepsilon^2}{4}\right).
+\]</p>
+<p>验证关键边界极限：
+\[
+\lim_{\varepsilon\to0^+}\varepsilon^2\ln\varepsilon
+=\lim_{\varepsilon\to0^+}
+\frac{\ln\varepsilon}{\varepsilon^{-2}}
+=\lim_{\varepsilon\to0^+}
+\frac{1/\varepsilon}{-2\varepsilon^{-3}}
+=\lim_{\varepsilon\to0^+}-\frac{\varepsilon^2}{2}=0.
+\]
+这里满足洛必达法则的使用条件。因此积分收敛，且
+\[
+\boxed{I=-\frac14}.
+\]</p>
+<p><strong>关键公式与条件：</strong>对任意 \(\alpha&gt;0\)，
+\[
+\lim_{x\to0^+}x^\alpha\ln x=0.
+\]
+反常积分中的分部积分，应先在截断后的正常区间上进行，再取极限。</p>
+<p><strong>常见错误：</strong>直接写“\(\ln0=0\)”；或因区间长度有限就认定积分一定收敛。有限区间上的无界函数也可能产生发散积分。</p>
+<p><strong>自查：</strong>在 \(0&lt;x&lt;1\) 上，\(x\ln x&lt;0\)，最终积分是否为负？边界项是否通过极限处理？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，写出反常积分的截断定义及第 2 题的收敛条件，再解释“被积函数趋于零”为什么不足以保证积分收敛。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/25/motor-edd2a1115602/">较新：角度偏差如何把 q 轴电流“混进”d 轴？</a><br><a href="/2026/10/23/math-518cd4668a84/">较早：10 月 23 日｜第 8 组：一周回顾与定积分综合</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

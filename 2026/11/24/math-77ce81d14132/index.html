@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 24 日｜考研数学一短练：微积分阶段综合复习 共 3 道自编题，建议用时 22 分钟 。今天暂时离开傅里叶级数，回顾泰勒极限、定积分换元和一阶线性微分方程。 先做题 1．主动回忆：泰勒展开求极限｜5 分钟 计算 \[ \lim_{x\to0} \frac{e"><meta name="theme-color" content="#f9fafb"><title>11 月 24 日｜考研数学一短练：微积分阶段综合复习 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/24/math-77ce81d14132/"><meta property="og:title" content="11 月 24 日｜考研数学一短练：微积分阶段综合复习 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 24 日｜考研数学一短练：微积分阶段综合复习 共 3 道自编题，建议用时 22 分钟 。今天暂时离开傅里叶级数，回顾泰勒极限、定积分换元和一阶线性微分方程。 先做题 1．主动回忆：泰勒展开求极限｜5 分钟 计算 \[ \lim_{x\to0} \frac{e"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/24/math-77ce81d14132/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 24 日｜考研数学一短练：微积分阶段综合复习</h1><p class="article-meta"><time datetime="2026-11-24">2026-11-24</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 24 日｜考研数学一短练：微积分阶段综合复习</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。今天暂时离开傅里叶级数，回顾泰勒极限、定积分换元和一阶线性微分方程。</p>
+<h3>先做题</h3>
+<p><strong>1．主动回忆：泰勒展开求极限｜5 分钟</strong></p>
+<p>计算
+\[
+\lim_{x\to0}
+\frac{e^x-1-x-\frac{x^2}{2}}{x^3}.
+\]</p>
+<p>要求说明应将 \(e^x\) 展开到几阶。</p>
+<p><strong>2．计算方法：定积分换元｜7 分钟</strong></p>
+<p>计算
+\[
+I=\int_0^1x\ln(1+x^2)\,dx.
+\]</p>
+<p>完成后通过结果的正负和大小作简单自查。</p>
+<p><strong>3．典型综合：微分方程与最值｜10 分钟</strong></p>
+<p>求初值问题
+\[
+y&#x27;+2y=e^{-x},\qquad y(0)=0
+\]
+的解，并求该解在区间 \([0,+\infty)\) 上的最大值及取得点。</p>
+<hr />
+<p>请先独立完成，再查看下面的解析。</p>
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>由于分母是 \(x^3\)，而分子中的零阶、一次和二次项都已被减去，需要将 \(e^x\) 至少展开到三阶：
+\[
+e^x
+=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3).
+\]
+代入分子：
+\[
+e^x-1-x-\frac{x^2}{2}
+=\frac{x^3}{6}+o(x^3).
+\]
+因此
+\[
+\boxed{
+\lim_{x\to0}
+\frac{e^x-1-x-\frac{x^2}{2}}{x^3}
+=\frac16}.
+\]</p>
+<p>关键方法：相减型极限要展开到“低阶项抵消后第一个非零项”。分母为 \(x^3\)，通常提示要关注三阶项。</p>
+<p>常见错误：只使用 \(e^x-1\sim x\)。等价无穷小不能直接用于存在多项相减抵消的表达式。</p>
+<p>自查：如果只展开到二阶，分子中的已知项会全部抵消，无法决定极限。</p>
+<p><strong>第 2 题</strong></p>
+<p>令
+\[
+u=1+x^2,
+\qquad
+du=2x\,dx.
+\]
+同时更换积分限：
+\[
+x=0\Rightarrow u=1,\qquad
+x=1\Rightarrow u=2.
+\]
+所以
+\[
+\begin{aligned}
+I
+&amp;=\frac12\int_1^2\ln u\,du\\
+&amp;=\frac12\left[u\ln u-u\right]_1^2\\
+&amp;=\frac12\left[(2\ln2-2)-(-1)\right]\\
+&amp;=\boxed{\ln2-\frac12}.
+\end{aligned}
+\]</p>
+<p>也可以先求不定积分再代回，但定积分换元时直接更换积分限，能够避免最后换回 \(x\)。</p>
+<p>关键公式：
+\[
+\int\ln u\,du=u\ln u-u+C.
+\]</p>
+<p>常见错误：换元时遗漏系数 \(1/2\)，或者换了变量却仍然使用原来的积分限 \(0,1\)。</p>
+<p>自查：在 \(0\le x\le1\) 上，
+\[
+0\le x\ln(1+x^2)\le x\ln2.
+\]
+因此
+\[
+0\le I\le\frac{\ln2}{2}.
+\]
+结果 \(\ln2-\tfrac12\) 是否落在这个范围内？</p>
+<p><strong>第 3 题</strong></p>
+<p>方程是标准的一阶线性方程
+\[
+y&#x27;+P(x)y=Q(x),
+\]
+其中 \(P(x)=2\)。积分因子为
+\[
+\mu(x)=e^{\int2\,dx}=e^{2x}.
+\]
+方程两边乘以 \(e^{2x}\)：
+\[
+e^{2x}y&#x27;+2e^{2x}y=e^x.
+\]
+左边正好是乘积的导数：
+\[
+(e^{2x}y)&#x27;=e^x.
+\]
+积分得
+\[
+e^{2x}y=e^x+C,
+\]
+所以
+\[
+y=e^{-x}+Ce^{-2x}.
+\]
+利用初值 \(y(0)=0\)：
+\[
+1+C=0,
+\qquad C=-1.
+\]
+因此
+\[
+\boxed{y=e^{-x}-e^{-2x}}.
+\]</p>
+<p>下面求最大值。对 \(x\ge0\)，
+\[
+y&#x27;= -e^{-x}+2e^{-2x}.
+\]
+令 \(y&#x27;=0\)：
+\[
+2e^{-2x}=e^{-x}
+\quad\Longrightarrow\quad
+e^x=2,
+\]
+所以唯一驻点为
+\[
+x=\ln2.
+\]</p>
+<p>当 \(0\le x&lt;\ln2\) 时，\(y&#x27;&gt;0\)；当 \(x&gt;\ln2\) 时，\(y&#x27;&lt;0\)。因此该点取得最大值：
+\[
+\begin{aligned}
+y(\ln2)
+&amp;=e^{-\ln2}-e^{-2\ln2}\\
+&amp;=\frac12-\frac14
+=\frac14.
+\end{aligned}
+\]
+故
+\[
+\boxed{
+y_{\max}=\frac14,\qquad
+x=\ln2}.
+\]</p>
+<p>此外，
+\[
+y(0)=0,\qquad
+\lim_{x\to+\infty}y(x)=0,
+\]
+也与“先增后减”的结论一致。</p>
+<p>关键步骤：先用积分因子求解，再将所得解作为普通函数研究单调性与最值。</p>
+<p>常见错误：积分因子写成 \(e^{-2x}\)；或者只解出 \(y&#x27;=0\)，没有判断导数在驻点两侧的符号。</p>
+<p>自查：将答案代回：
+\[
+y&#x27;+2y
+=(-e^{-x}+2e^{-2x})
++2(e^{-x}-e^{-2x})
+=e^{-x}.
+\]
+是否同时满足方程和初值？</p>
+<p>主动回忆：遮住解析，默写 \(e^x\) 到三阶的展开式、一阶线性方程的积分因子公式，以及判断最大值时需要检查的内容。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/27/psychology-907eec142d0e/">较新：心理学第9期｜从众效应：为什么明明知道多数人可能错了，我们仍然选择跟随？</a><br><a href="/2026/11/23/math-9778a713bb55/">较早：11 月 23 日｜考研数学一短练：半区间傅里叶展开</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

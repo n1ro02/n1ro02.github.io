@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 20 日｜第 5 组：换元复习与分部积分 今天共 3 道自编题，建议用时 20 分钟 。先兑现昨天的换元变式，再学习分部积分，最后综合两种方法。 先做题 1．间隔复习：识别复合函数｜5 分钟 求 \[ \int \frac{x\ln(1+x^2)}{1+x^"><meta name="theme-color" content="#f9fafb"><title>10 月 20 日｜第 5 组：换元复习与分部积分 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/20/math-945e19bed5c8/"><meta property="og:title" content="10 月 20 日｜第 5 组：换元复习与分部积分 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 20 日｜第 5 组：换元复习与分部积分 今天共 3 道自编题，建议用时 20 分钟 。先兑现昨天的换元变式，再学习分部积分，最后综合两种方法。 先做题 1．间隔复习：识别复合函数｜5 分钟 求 \[ \int \frac{x\ln(1+x^2)}{1+x^"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/20/math-945e19bed5c8/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 20 日｜第 5 组：换元复习与分部积分</h1><p class="article-meta"><time datetime="2026-10-20">2026-10-20</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 20 日｜第 5 组：换元复习与分部积分</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>20 分钟</strong>。先兑现昨天的换元变式，再学习分部积分，最后综合两种方法。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：识别复合函数｜5 分钟</strong></p>
+<p>求
+\[
+\int \frac{x\ln(1+x^2)}{1+x^2}\,dx,
+\]
+并通过求导检验结果。</p>
+<p><strong>2．基本方法与概念：分部积分｜6 分钟</strong></p>
+<p>（1）求
+\[
+\int xe^x\,dx.
+\]
+（2）若 \(F(x)\) 是上述被积函数的一个原函数，且 \(F(0)=2\)，求 \(F(x)\)。</p>
+<p><strong>3．典型综合：换元后分部积分｜9 分钟</strong></p>
+<p>求
+\[
+\int x^3\ln(1+x^2)\,dx.
+\]</p>
+<hr />
+<p><strong>请先独立完成，再向下查看解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>观察到
+\[
+\bigl[\ln(1+x^2)\bigr]&#x27;=\frac{2x}{1+x^2}.
+\]
+令
+\[
+u=\ln(1+x^2),\qquad du=\frac{2x}{1+x^2}\,dx,
+\]
+则
+\[
+\int \frac{x\ln(1+x^2)}{1+x^2}\,dx
+=\frac12\int u\,du
+=\boxed{\frac14\bigl[\ln(1+x^2)\bigr]^2+C}.
+\]</p>
+<p>求导检验：
+\[
+\frac{d}{dx}\left\{\frac14[\ln(1+x^2)]^2\right\}
+=\frac12\ln(1+x^2)\frac{2x}{1+x^2}
+=\frac{x\ln(1+x^2)}{1+x^2}.
+\]</p>
+<p><strong>关键公式与条件：</strong>若 \(\varphi\) 可导，则
+\[
+\int \varphi(x)\varphi&#x27;(x)\,dx
+=\frac12[\varphi(x)]^2+C.
+\]
+本题在整个实数域上有定义。</p>
+<p><strong>常见错误：</strong>忽略换元产生的 \(\frac12\)，误将最终系数写成 \(\frac12\)。</p>
+<p><strong>自查：</strong>求导时，外层平方和内层对数是否都求了导？</p>
+<p><strong>第 2 题</strong></p>
+<p>（1）取
+\[
+u=x,\qquad dv=e^x\,dx,
+\]
+则 \(du=dx,\ v=e^x\)。由分部积分公式，
+\[
+\int xe^x\,dx
+=xe^x-\int e^x\,dx
+=\boxed{(x-1)e^x+C}.
+\]</p>
+<p>（2）写成
+\[
+F(x)=(x-1)e^x+C.
+\]
+由 \(F(0)=2\)，得到
+\[
+-1+C=2,\qquad C=3.
+\]
+因此
+\[
+\boxed{F(x)=(x-1)e^x+3}.
+\]</p>
+<p><strong>关键公式与条件：</strong>当 \(u,v\) 在所讨论区间上具有连续导数时，
+\[
+\int u\,dv=uv-\int v\,du.
+\]
+它来自乘积求导公式 \((uv)&#x27;=u&#x27;v+uv&#x27;\)。选取 \(u,dv\) 时，应让新积分更容易计算；这里 \(x\) 求导后降为常数。</p>
+<p><strong>常见错误：</strong>把分部积分公式中的减号写成加号；代入初值时忘记 \((0-1)e^0=-1\)。</p>
+<p><strong>自查：</strong>
+\[
+\bigl[(x-1)e^x+3\bigr]&#x27;=xe^x
+\]
+是否成立？函数值 \(F(0)\) 是否为 \(2\)？</p>
+<p><strong>第 3 题</strong></p>
+<p>令
+\[
+t=1+x^2,\qquad dt=2x\,dx.
+\]
+由于
+\[
+x^3dx=x^2(x\,dx)=\frac12(t-1)\,dt,
+\]
+原积分化为
+\[
+I=\frac12\int(t-1)\ln t\,dt
+=\frac12\left(\int t\ln t\,dt-\int\ln t\,dt\right).
+\]</p>
+<p>分别使用分部积分。</p>
+<p>对于第一项，取 \(u=\ln t,\ dv=t\,dt\)：
+\[
+\int t\ln t\,dt
+=\frac{t^2}{2}\ln t-\frac12\int t\,dt
+=\frac{t^2}{2}\ln t-\frac{t^2}{4}.
+\]</p>
+<p>对于第二项，将 \(\ln t\) 看成 \(\ln t\cdot1\)，取 \(u=\ln t,\ dv=dt\)：
+\[
+\int\ln t\,dt=t\ln t-t.
+\]</p>
+<p>因此
+\[
+I=\frac{t^2}{4}\ln t-\frac{t^2}{8}
+-\frac t2\ln t+\frac t2+C.
+\]
+代回 \(t=1+x^2\)，合并并将常数项吸收到 \(C\)，得
+\[
+\boxed{
+I=\frac{x^4-1}{4}\ln(1+x^2)
+-\frac{x^4}{8}+\frac{x^2}{4}+C}.
+\]</p>
+<p>求导核验时，对数项产生
+\[
+x^3\ln(1+x^2)
++\frac{x(x^4-1)}{2(1+x^2)}.
+\]
+利用 \(x^4-1=(x^2-1)(x^2+1)\)，第二项变为
+\[
+\frac{x^3-x}{2},
+\]
+恰好与多项式部分的导数 \(-\frac{x^3}{2}+\frac x2\) 抵消，剩下原被积函数。</p>
+<p><strong>关键公式与条件：</strong>
+\[
+\int\ln t\,dt=t\ln t-t+C,\qquad t&gt;0.
+\]
+本题换元后 \(t=1+x^2&gt;0\)，满足条件。对数函数求导后变成有理式，常适合作为分部积分中的 \(u\)。</p>
+<p><strong>常见错误：</strong>把 \(x^3dx\) 换成 \(\frac12t\,dt\)，遗漏 \(x^2=t-1\) 中的 \(-1\)；或误写 \(\int\ln t\,dt=1/t+C\)，混淆求导与积分。</p>
+<p><strong>自查：</strong>换元后是否完全消去了 \(x\)？最终答案即使形式不同，求导是否仍能还原原式？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，从乘积求导公式推导分部积分公式；再口述第 3 题为什么先换元、换元后为什么让对数充当 \(u\)。</p>
+<p>把你的答案或卡点发来，我会据此调整下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/21/motor-f423fe77f4f2/">较新：第一期先解决一个基础问题：FOC 为什么要把电流变到 dq 坐标系里？</a><br><a href="/2026/10/19/math-58408a003613/">较早：10 月 19 日｜第 4 组：泰勒复习、原函数与换元积分</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

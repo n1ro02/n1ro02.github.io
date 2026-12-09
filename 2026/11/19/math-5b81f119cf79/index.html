@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 19 日｜考研数学一短练：级数敛散性综合判断 共 3 道自编题，建议用时 22 分钟 。今天复习积分判别法，再练习阶乘型级数和含参交错级数的完整分类。 先做题 1．间隔复习：积分判别与余项估计｜6 分钟 设 \[ S=\sum_{n=2}^{\infty}\"><meta name="theme-color" content="#f9fafb"><title>11 月 19 日｜考研数学一短练：级数敛散性综合判断 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/19/math-5b81f119cf79/"><meta property="og:title" content="11 月 19 日｜考研数学一短练：级数敛散性综合判断 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 19 日｜考研数学一短练：级数敛散性综合判断 共 3 道自编题，建议用时 22 分钟 。今天复习积分判别法，再练习阶乘型级数和含参交错级数的完整分类。 先做题 1．间隔复习：积分判别与余项估计｜6 分钟 设 \[ S=\sum_{n=2}^{\infty}\"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/19/math-5b81f119cf79/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 19 日｜考研数学一短练：级数敛散性综合判断</h1><p class="article-meta"><time datetime="2026-11-19">2026-11-19</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 19 日｜考研数学一短练：级数敛散性综合判断</strong></p>
+<p>共 3 道自编题，建议用时 <strong>22 分钟</strong>。今天复习积分判别法，再练习阶乘型级数和含参交错级数的完整分类。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：积分判别与余项估计｜6 分钟</strong></p>
+<p>设
+\[
+S=\sum_{n=2}^{\infty}\frac1{n(\ln n)^2},
+\qquad
+S_N=\sum_{n=2}^{N}\frac1{n(\ln n)^2}.
+\]</p>
+<p>（1）判断级数是否收敛。<br />
+（2）设 \(R_N=S-S_N\)，利用积分判别法给出 \(R_N\) 的上、下界。</p>
+<p><strong>2．计算方法：阶乘型级数的比值判别｜7 分钟</strong></p>
+<p>判断级数
+\[
+\sum_{n=1}^{\infty}\frac{(n!)^2}{(2n)!}
+\]
+的敛散性。</p>
+<p><strong>3．典型含参题：绝对收敛与条件收敛｜9 分钟</strong></p>
+<p>设 \(\alpha\in\mathbb R\)，讨论级数
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^\alpha}
+\]
+在不同 \(\alpha\) 取值下是绝对收敛、条件收敛还是发散。</p>
+<hr />
+<p>请先独立完成，再查看下面的解析。</p>
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>令
+\[
+f(x)=\frac1{x(\ln x)^2},\qquad x\ge2.
+\]
+该函数为正且单调递减。考察反常积分：
+\[
+\int_2^{+\infty}\frac{dx}{x(\ln x)^2}.
+\]
+令 \(u=\ln x\)，则 \(du=dx/x\)，所以
+\[
+\int_2^{+\infty}\frac{dx}{x(\ln x)^2}
+=\int_{\ln2}^{+\infty}\frac{du}{u^2}
+=\left[-\frac1u\right]_{\ln2}^{+\infty}
+=\frac1{\ln2}.
+\]
+积分收敛，因此由积分判别法，
+\[
+\boxed{\sum_{n=2}^{\infty}\frac1{n(\ln n)^2}\text{ 收敛}}.
+\]</p>
+<p>对于正、连续、单调递减的 \(f\)，余项满足
+\[
+\int_{N+1}^{+\infty}f(x)\,dx
+\le R_N
+\le\int_N^{+\infty}f(x)\,dx.
+\]
+分别计算：
+\[
+\int_{N+1}^{+\infty}\frac{dx}{x(\ln x)^2}
+=\frac1{\ln(N+1)},
+\]
+\[
+\int_N^{+\infty}\frac{dx}{x(\ln x)^2}
+=\frac1{\ln N}.
+\]
+因此
+\[
+\boxed{
+\frac1{\ln(N+1)}
+\le R_N
+\le\frac1{\ln N}}.
+\]</p>
+<p>关键公式：积分判别不仅能判断敛散性，还能估计正项级数的截断误差。</p>
+<p>常见错误：把原级数的和误写成 \(1/\ln2\)。积分与级数同敛散，但数值通常并不相等。</p>
+<p>自查：余项为正，而且随着 \(N\) 增大应趋于零；你得到的两个界是否都满足这一点？</p>
+<p><strong>第 2 题</strong></p>
+<p>记
+\[
+a_n=\frac{(n!)^2}{(2n)!}&gt;0.
+\]
+计算相邻项之比：
+\[
+\begin{aligned}
+\frac{a_{n+1}}{a_n}
+&amp;=\frac{[(n+1)!]^2}{(2n+2)!}
+\frac{(2n)!}{(n!)^2}\\
+&amp;=\frac{(n+1)^2}{(2n+2)(2n+1)}\\
+&amp;=\frac{n+1}{2(2n+1)}.
+\end{aligned}
+\]
+因此
+\[
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+=\frac14&lt;1.
+\]
+由比值判别法，
+\[
+\boxed{\sum_{n=1}^{\infty}\frac{(n!)^2}{(2n)!}\text{ 收敛}}.
+\]</p>
+<p>关键方法：出现阶乘时，计算 \(a_{n+1}/a_n\) 往往能大量约去公共因子。</p>
+<p>常见错误：
+\[
+(2n+2)!=(2n+2)(2n+1)(2n)!,
+\]
+不能只写成 \((2n+2)(2n)!\)。</p>
+<p>自查：比值极限为 \(1/4\)，说明通项的长期衰减速度近似几何级数；这与收敛结论是否一致？</p>
+<p><strong>第 3 题</strong></p>
+<p>先检查级数收敛的必要条件：
+\[
+\left|\frac{(-1)^{n-1}}{n^\alpha}\right|
+=\frac1{n^\alpha}.
+\]</p>
+<p>当 \(\alpha\le0\) 时：</p>
+<ul>
+<li>若 \(\alpha=0\)，通项为 \((-1)^{n-1}\)，不趋于零；</li>
+<li>若 \(\alpha&lt;0\)，通项绝对值 \(n^{-\alpha}\) 甚至趋于无穷。</li>
+</ul>
+<p>因此
+\[
+\boxed{\alpha\le0\text{ 时级数发散}}.
+\]</p>
+<p>当 \(\alpha&gt;0\) 时，数列
+\[
+b_n=\frac1{n^\alpha}
+\]
+单调递减且趋于零。由莱布尼茨判别法，原交错级数收敛。</p>
+<p>再判断绝对收敛性：
+\[
+\sum_{n=1}^{\infty}
+\left|\frac{(-1)^{n-1}}{n^\alpha}\right|
+=\sum_{n=1}^{\infty}\frac1{n^\alpha}.
+\]
+这是 \(p\) 级数：</p>
+<ul>
+<li>\(\alpha&gt;1\) 时，绝对值级数收敛，故原级数绝对收敛；</li>
+<li>\(0&lt;\alpha\le1\) 时，绝对值级数发散，但原交错级数收敛，故条件收敛。</li>
+</ul>
+<p>最终分类为
+\[
+\boxed{
+\begin{cases}
+\alpha&gt;1,&amp;\text{绝对收敛},\\[2mm]
+0&lt;\alpha\le1,&amp;\text{条件收敛},\\[2mm]
+\alpha\le0,&amp;\text{发散}.
+\end{cases}}
+\]</p>
+<p>关键步骤：含参变号级数通常按以下顺序判断：</p>
+<ol>
+<li>检查通项是否趋于零；</li>
+<li>判断原级数是否收敛；</li>
+<li>再检查绝对值级数。</li>
+</ol>
+<p>常见错误：看到交错符号就直接使用莱布尼茨判别法，遗漏 \(b_n\to0\) 的条件；或者把“绝对值级数发散”直接等同于“原级数发散”。</p>
+<p>自查：代入 \(\alpha=2,1,0\)，应分别得到绝对收敛、条件收敛和发散。</p>
+<p>主动回忆：遮住解析，写出积分余项估计的上下界，并口述判断变号级数“绝对收敛、条件收敛、发散”的顺序。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/21/math-2b37e3f8b936/">较新：11 月 21 日｜考研数学一短练：傅里叶级数入门</a><br><a href="/2026/11/19/psychology-c22015c462e9/">较早：心理学第1期｜每日心理学 01｜聚光灯效应</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

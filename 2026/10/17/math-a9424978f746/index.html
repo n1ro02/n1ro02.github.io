@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 10 月 17 日｜第 2 组：从导数定义到复合函数求导 今天共 3 道自编题，建议用时 20 分钟 。第 1 题回顾昨天的连续、可导与二阶展开；后两题练习求导计算及其应用。 先做题 1．间隔复习：连续与可导｜5 分钟 设 \[ f(x)= \begin{cases}"><meta name="theme-color" content="#f9fafb"><title>10 月 17 日｜第 2 组：从导数定义到复合函数求导 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/10/17/math-a9424978f746/"><meta property="og:title" content="10 月 17 日｜第 2 组：从导数定义到复合函数求导 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 10 月 17 日｜第 2 组：从导数定义到复合函数求导 今天共 3 道自编题，建议用时 20 分钟 。第 1 题回顾昨天的连续、可导与二阶展开；后两题练习求导计算及其应用。 先做题 1．间隔复习：连续与可导｜5 分钟 设 \[ f(x)= \begin{cases}"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/10/17/math-a9424978f746/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>10 月 17 日｜第 2 组：从导数定义到复合函数求导</h1><p class="article-meta"><time datetime="2026-10-17">2026-10-17</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>10 月 17 日｜第 2 组：从导数定义到复合函数求导</strong></p>
+<p>今天共 3 道自编题，建议用时 <strong>20 分钟</strong>。第 1 题回顾昨天的连续、可导与二阶展开；后两题练习求导计算及其应用。</p>
+<h3>先做题</h3>
+<p><strong>1．间隔复习：连续与可导｜5 分钟</strong></p>
+<p>设
+\[
+f(x)=
+\begin{cases}
+\dfrac{\ln(1+x)-x}{x},&amp;x&gt;-1,\ x\ne0,\\
+a,&amp;x=0.
+\end{cases}
+\]</p>
+<p>（1）求使 \(f\) 在 \(x=0\) 处连续的 \(a\)。<br />
+（2）取上述 \(a\)，用导数定义求 \(f&#x27;(0)\)。</p>
+<p><strong>2．计算方法：对数求导｜6 分钟</strong></p>
+<p>设
+\[
+y=(1+x^2)^{\sin x}.
+\]
+求 \(y&#x27;\)，并求曲线在 \(x=0\) 处的切线方程。</p>
+<p><strong>3．典型题型：隐函数的二阶导数｜9 分钟</strong></p>
+<p>方程
+\[
+x^2+xy+y^2=3
+\]
+在点 \((1,1)\) 附近确定可导函数 \(y=y(x)\)。</p>
+<p>（1）求该点处的 \(y&#x27;\) 和 \(y&#x27;&#x27;\)。<br />
+（2）求该点处的切线方程。</p>
+<hr />
+<p><strong>先独立作答，完成后再查看下面的解析。</strong></p>
+<hr />
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>当 \(x\to0\) 时，
+\[
+\ln(1+x)=x-\frac{x^2}{2}+o(x^2),
+\]
+所以
+\[
+\frac{\ln(1+x)-x}{x}
+=-\frac x2+o(x)\to0.
+\]
+连续要求极限等于函数值，因此
+\[
+\boxed{a=0}.
+\]</p>
+<p>再用导数定义：
+\[
+f&#x27;(0)
+=\lim_{h\to0}\frac{f(h)-f(0)}h
+=\lim_{h\to0}\frac{\ln(1+h)-h}{h^2}
+=\boxed{-\frac12}.
+\]</p>
+<p>这正好调用了昨天第 2 题的极限：<strong>同一个极限，也可以作为某个函数在零点的导数出现。</strong></p>
+<p>关键公式：
+\[
+f&#x27;(0)=\lim_{h\to0}\frac{f(h)-f(0)}h.
+\]
+使用前，必须代入正确的 \(f(0)\)；连续则要求 \(\lim_{x\to0}f(x)=f(0)\)。</p>
+<p>常见错误：把连续条件中的极限直接当成导数，误答 \(f&#x27;(0)=0\)。求导差商还要再除以一个 \(h\)。</p>
+<p>自查：你是否先求出 \(a\)，再写出完整差商？</p>
+<p><strong>第 2 题</strong></p>
+<p>底数 \(1+x^2&gt;0\)，可对两边取自然对数：
+\[
+\ln y=\sin x\ln(1+x^2).
+\]
+两边对 \(x\) 求导，右侧使用乘积法则和链式法则：
+\[
+\frac{y&#x27;}y
+=\cos x\ln(1+x^2)
++\sin x\frac{2x}{1+x^2}.
+\]
+所以
+\[
+\boxed{
+y&#x27;=(1+x^2)^{\sin x}
+\left[\cos x\ln(1+x^2)
++\frac{2x\sin x}{1+x^2}\right]}.
+\]</p>
+<p>在 \(x=0\) 时，
+\[
+y(0)=1,\qquad y&#x27;(0)=0.
+\]
+由切线公式 \(y-y_0=y&#x27;(x_0)(x-x_0)\)，得
+\[
+\boxed{y=1}.
+\]</p>
+<p>关键公式：若 \(u(x)&gt;0\)，且 \(u,v\) 可导，则
+\[
+\bigl(u^v\bigr)&#x27;
+=u^v\left(v&#x27;\ln u+v\frac{u&#x27;}u\right).
+\]</p>
+<p>常见错误：直接套用常指数幂函数公式，写成
+\(\sin x(1+x^2)^{\sin x-1}\cdot2x\)，遗漏指数变化产生的项。</p>
+<p>自查：括号中是否同时包含“指数求导”和“底数求导”两部分？</p>
+<p><strong>第 3 题</strong></p>
+<p>将 \(y\) 看成 \(x\) 的函数，对原方程两边求导：
+\[
+2x+y+xy&#x27;+2yy&#x27;=0.
+\]
+整理得
+\[
+y&#x27;=-\frac{2x+y}{x+2y}.
+\]
+在 \((1,1)\) 处，分母为 \(3\ne0\)，于是
+\[
+\boxed{y&#x27;(1)=-1}.
+\]</p>
+<p>求二阶导数时，继续对未整理的一阶关系求导：
+\[
+2+y&#x27;+(y&#x27;+xy&#x27;&#x27;)+2(y&#x27;)^2+2yy&#x27;&#x27;=0.
+\]
+整理：
+\[
+2+2y&#x27;+2(y&#x27;)^2+(x+2y)y&#x27;&#x27;=0.
+\]
+代入 \(x=y=1,\ y&#x27;=-1\)：
+\[
+2-2+2+3y&#x27;&#x27;=0,
+\]
+所以
+\[
+\boxed{y&#x27;&#x27;(1)=-\frac23}.
+\]</p>
+<p>切线经过 \((1,1)\)，斜率为 \(-1\)，故
+\[
+y-1=-(x-1),
+\qquad \boxed{x+y=2}.
+\]</p>
+<p>关键公式：
+\[
+(xy)&#x27;=y+xy&#x27;,\qquad
+(yy&#x27;)&#x27;=(y&#x27;)^2+yy&#x27;&#x27;.
+\]
+这里 \(y=y(x)\)，凡是对含 \(y\) 的式子求导，都要考虑链式法则。</p>
+<p>常见错误：把 \((xy)&#x27;\) 写成 \(y\)；或把 \((yy&#x27;)&#x27;\) 写成 \(yy&#x27;&#x27;\)，遗漏 \((y&#x27;)^2\)。</p>
+<p>自查：二次求导后，是否出现了 <strong>\(2y&#x27;\)、\(2(y&#x27;)^2\)、\((x+2y)y&#x27;&#x27;\)</strong> 这三部分？</p>
+<hr />
+<p><strong>主动回忆：</strong>遮住解析，写出导数定义、\(u(x)^{v(x)}\) 的求导公式，以及 \((yy&#x27;)&#x27;\)；如果某一项想不起来，先尝试推导，再翻看答案。</p>
+<p>把你的答案或卡点发来，我会据此安排下一组练习。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/10/18/math-4756e1876e7f/">较新：10 月 18 日｜第 3 组：微分中值定理与导数应用</a><br><a href="/2026/10/16/math-a8532d4fc798/">较早：10 月 16 日｜第 1 组：极限、连续与可导</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

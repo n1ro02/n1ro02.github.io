@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="历史推送归档，保留原题与解析。 11 月 23 日｜考研数学一短练：半区间傅里叶展开 共 3 道自编题，建议用时 23 分钟 。今天学习正弦级数与余弦级数对应的延拓方式，并用半区间余弦展开再求一个经典级数。 先做题 1．基本概念：奇延拓与偶延拓｜5 分钟 函数 \(f(x)\) 只在 \(0&lt;x&lt;\"><meta name="theme-color" content="#f9fafb"><title>11 月 23 日｜考研数学一短练：半区间傅里叶展开 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/11/23/math-9778a713bb55/"><meta property="og:title" content="11 月 23 日｜考研数学一短练：半区间傅里叶展开 · Nero 的札记"><meta property="og:description" content="历史推送归档，保留原题与解析。 11 月 23 日｜考研数学一短练：半区间傅里叶展开 共 3 道自编题，建议用时 23 分钟 。今天学习正弦级数与余弦级数对应的延拓方式，并用半区间余弦展开再求一个经典级数。 先做题 1．基本概念：奇延拓与偶延拓｜5 分钟 函数 \(f(x)\) 只在 \(0&lt;x&lt;\"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/11/23/math-9778a713bb55/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>11 月 23 日｜考研数学一短练：半区间傅里叶展开</h1><p class="article-meta"><time datetime="2026-11-23">2026-11-23</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E4%B8%80%E7%BB%83%E4%B9%A0">数学一练习</a> · Nero</p><div class="article-body"><blockquote>
+<p>历史推送归档，保留原题与解析。</p>
+</blockquote>
+<p><strong>11 月 23 日｜考研数学一短练：半区间傅里叶展开</strong></p>
+<p>共 3 道自编题，建议用时 <strong>23 分钟</strong>。今天学习正弦级数与余弦级数对应的延拓方式，并用半区间余弦展开再求一个经典级数。</p>
+<h3>先做题</h3>
+<p><strong>1．基本概念：奇延拓与偶延拓｜5 分钟</strong></p>
+<p>函数 \(f(x)\) 只在 \(0&lt;x&lt;\pi\) 上给出。</p>
+<p>（1）若要将它展开为正弦级数，应作什么延拓？<br />
+（2）若要将它展开为余弦级数，应作什么延拓？<br />
+（3）分别说明为什么展开式中只出现正弦项或余弦项。</p>
+<p><strong>2．典型计算：\(f(x)=x\) 的半区间余弦展开｜11 分钟</strong></p>
+<p>将
+\[
+f(x)=x,\qquad 0&lt;x&lt;\pi
+\]
+展开为傅里叶余弦级数：
+\[
+f(x)\sim\frac{a_0}{2}
++\sum_{n=1}^{\infty}a_n\cos nx,
+\]
+其中
+\[
+a_n=\frac2\pi\int_0^\pi f(x)\cos nx\,dx.
+\]</p>
+<p>要求写出哪些 \(a_n\) 为零，并将结果整理成只含奇数频率的形式。</p>
+<p><strong>3．典型应用：奇数平方倒数之和｜7 分钟</strong></p>
+<p>利用第 2 题的余弦级数，求
+\[
+\sum_{k=1}^{\infty}\frac1{(2k-1)^2}.
+\]</p>
+<p>再利用昨天得到的
+\[
+\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}
+\]
+核对结果。</p>
+<hr />
+<p>请先独立完成，再查看下面的解析。</p>
+<h3>解析与自查</h3>
+<p><strong>第 1 题</strong></p>
+<p>若要得到正弦级数，应将 \(f\) 从 \((0,\pi)\) 作奇延拓到 \((-\pi,\pi)\)：
+\[
+F(-x)=-F(x).
+\]
+因为奇函数的傅里叶系数满足
+\[
+a_0=a_n=0,
+\]
+所以只剩正弦项。</p>
+<p>若要得到余弦级数，应作偶延拓：
+\[
+F(-x)=F(x).
+\]
+因为偶函数的傅里叶系数满足
+\[
+b_n=0,
+\]
+所以只剩常数项和余弦项。</p>
+<p>因此
+\[
+\boxed{\text{正弦级数对应奇延拓，余弦级数对应偶延拓}}.
+\]</p>
+<p>关键依据：\(\sin nx\) 是奇函数，\(\cos nx\) 是偶函数，以及奇函数在对称区间上的积分为零。</p>
+<p>常见错误：按“函数本身看起来像什么”选择展开方式。半区间展开中，正弦或余弦形式取决于你选择的延拓方式。</p>
+<p>自查：若原函数在 \((0,\pi)\) 上完全相同，作奇延拓和偶延拓后，得到的周期函数是否不同？</p>
+<p><strong>第 2 题</strong></p>
+<p>先计算常数项：
+\[
+a_0=\frac2\pi\int_0^\pi x\,dx
+=\frac2\pi\cdot\frac{\pi^2}{2}
+=\pi.
+\]
+所以
+\[
+\frac{a_0}{2}=\frac\pi2.
+\]</p>
+<p>对 \(n\ge1\)，
+\[
+a_n=\frac2\pi\int_0^\pi x\cos nx\,dx.
+\]
+分部积分，取
+\[
+u=x,\qquad dv=\cos nx\,dx.
+\]
+则
+\[
+du=dx,\qquad v=\frac{\sin nx}{n}.
+\]
+于是
+\[
+\begin{aligned}
+\int_0^\pi x\cos nx\,dx
+&amp;=\left[\frac{x\sin nx}{n}\right]_0^\pi
+-\frac1n\int_0^\pi\sin nx\,dx\\
+&amp;=\frac{(-1)^n-1}{n^2}.
+\end{aligned}
+\]
+因此
+\[
+a_n=\frac{2[(-1)^n-1]}{\pi n^2}.
+\]</p>
+<p>当 \(n\) 为偶数时，\((-1)^n=1\)，所以
+\[
+a_n=0.
+\]
+当 \(n\) 为奇数时，\((-1)^n=-1\)，所以
+\[
+a_n=-\frac4{\pi n^2}.
+\]</p>
+<p>最终得到
+\[
+\boxed{
+x=\frac\pi2-\frac4\pi
+\sum_{k=1}^{\infty}
+\frac{\cos[(2k-1)x]}{(2k-1)^2},
+\qquad 0\le x\le\pi.}
+\]</p>
+<p>这里的偶延拓函数是 \(|x|\)。它在 \(x=0\) 处连续；周期延拓在 \(x=\pm\pi\) 处的左右极限也都等于 \(\pi\)，所以展开式在两个端点同样收敛到原函数值。</p>
+<p>关键公式：
+\[
+\int_0^\pi x\cos nx\,dx
+=\frac{(-1)^n-1}{n^2}.
+\]
+系数中出现 \((-1)^n-1\)，意味着偶数频率消失，只剩奇数频率。</p>
+<p>常见错误：分部积分时把
+\[
+\int\sin nx\,dx
+\]
+写成 \(\cos nx/n\)，遗漏负号；或者忘记余弦级数系数前面的 \(2/\pi\)。</p>
+<p>自查：取 \(n=1\) 直接计算，应得到
+\[
+a_1=-\frac4\pi.
+\]
+你的通式是否一致？</p>
+<p><strong>第 3 题</strong></p>
+<p>在第 2 题的展开式中取 \(x=0\)。因为
+\[
+\cos[(2k-1)0]=1,
+\]
+所以
+\[
+0=\frac\pi2-\frac4\pi
+\sum_{k=1}^{\infty}\frac1{(2k-1)^2}.
+\]
+移项后得到
+\[
+\boxed{
+\sum_{k=1}^{\infty}\frac1{(2k-1)^2}
+=\frac{\pi^2}{8}}.
+\]</p>
+<p>下面用昨天的结果核对。所有正整数的平方倒数可以拆成奇数部分与偶数部分：
+\[
+\sum_{n=1}^{\infty}\frac1{n^2}
+=
+\sum_{k=1}^{\infty}\frac1{(2k-1)^2}
++
+\sum_{k=1}^{\infty}\frac1{(2k)^2}.
+\]
+偶数部分为
+\[
+\sum_{k=1}^{\infty}\frac1{(2k)^2}
+=\frac14\sum_{k=1}^{\infty}\frac1{k^2}
+=\frac{\pi^2}{24}.
+\]
+因此奇数部分为
+\[
+\frac{\pi^2}{6}-\frac{\pi^2}{24}
+=\boxed{\frac{\pi^2}{8}},
+\]
+与傅里叶级数所得结果一致。</p>
+<p>关键方法：在半区间展开中，选择端点或其他特殊点代入，往往可以将三角函数化为 \(0\)、\(1\) 或 \(-1\)，从而求出数项级数的和。</p>
+<p>常见错误：把奇数平方倒数之和误写成总和的一半。偶数部分经过提取 \(2^2\)，实际是总和的 \(1/4\)，所以奇数部分是总和的 \(3/4\)。</p>
+<p>自查：
+\[
+1+\frac1{3^2}+\frac1{5^2}+\cdots
+\]
+显然大于 \(1\)。\(\pi^2/8\) 是否符合这一基本估计？</p>
+<p>主动回忆：遮住解析，口述“正弦级数—奇延拓、余弦级数—偶延拓”，再写出今天得到的奇数平方倒数之和。</p>
+<p>把你的答案或卡住的步骤发来，我会据此安排下一组变式。</p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/11/24/math-77ce81d14132/">较新：11 月 24 日｜考研数学一短练：微积分阶段综合复习</a><br><a href="/2026/11/22/math-56612be51496/">较早：11 月 22 日｜考研数学一短练：偶函数的傅里叶级数</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

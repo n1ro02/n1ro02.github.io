@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -15,33 +15,58 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://n1ro02.github.io/
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install Markdown==3.10.2
-      - name: Ensure Pages uses the workflow deployment
+      - name: Build and keep the publishing branch current
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/build.py
+            git add 2025 2026 about archives assets/favicon.svg content/posts.json index.html 404.html feed.xml robots.txt sitemap.xml
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m "Update generated blog pages"
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+      - name: Read Pages publishing mode
+        id: pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type,source,html_url}'
-          current=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
-          if [ "$current" != "workflow" ]; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow
-          fi
-      - run: python scripts/build.py
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Pages publishing mode: $mode"
+      - name: Request a branch-based Pages build
+        if: steps.pages.outputs.mode == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Collect public site
+        if: steps.pages.outputs.mode == 'workflow'
         run: |
           mkdir _site
           cp -r 2025 2026 about archives assets css images js lib content _site/
           cp index.html 404.html feed.xml robots.txt sitemap.xml .nojekyll _site/
       - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.mode == 'workflow'
         with:
           path: _site
       - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.mode == 'workflow'
         id: deploy
       - name: Verify published PDF and reading page
         run: python scripts/verify-published.py
-

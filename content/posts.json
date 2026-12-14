@@ -1,5 +1,14 @@
 [
   {
+    "title": "普林斯顿数学指南｜全三卷 PDF 与阅读索引",
+    "date": "2026-12-14",
+    "category": "学习资料",
+    "url": "/2026/12/14/princeton-math/",
+    "excerpt": "齐民友译本，三卷合订共 1685 页。附八个部分的 PDF 起始页码和阅读建议。",
+    "search": "普林斯顿数学指南 The Princeton Companion to Mathematics Timothy Gowers 齐民友 数学概念 数学家传记 PDF 下载",
+    "body": "<p><a href=\"https://github.com/n1ro02/n1ro02.github.io/releases/download/princeton-math-2026/Princeton-Companion-to-Mathematics-CN.pdf\"><strong>下载《普林斯顿数学指南》全三卷 PDF</strong></a>（503.7 MiB，1685 页）</p>\n<p>Timothy Gowers 主编，齐民友译，科学出版社出版。</p>\n<h2>从哪里开始读</h2>\n<p>初读可以从第 42 页的《数学是做什么的》开始。如果想弄清一个概念，可以先翻到第 277 页查找词条，再到第 545 页起的分支综述里看它用来解决哪些问题。</p>\n<p>下面列的是 PDF 阅读器中的页码。三卷目录分别从第 32、36、37 页开始，也可以在阅读器的书签栏中直接选择章节。</p>\n<h3>第一卷</h3><ul><li>第 42 页 · 引论</li><li>第 156 页 · 现代数学的起源</li><li>第 277 页 · 数学概念</li></ul>\n<h3>第二卷</h3><ul><li>第 545 页 · 数学的各个分支</li></ul>\n<h3>第三卷</h3><ul><li>第 1139 页 · 定理与问题</li><li>第 1225 页 · 数学家传记</li><li>第 1383 页 · 数学的影响</li><li>第 1584 页 · 卷末的话：一些看法</li></ul>"
+  },
+  {
     "title": "12 月 14 日｜考研数学一短练：积分因子与二重积分换序",
     "date": "2026-12-14",
     "category": "数学一练习",

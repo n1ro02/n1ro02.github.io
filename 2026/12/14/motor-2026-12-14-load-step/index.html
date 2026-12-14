@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="把负载从 3 N·m 加到 8 N·m，转速在第 31 ms 降到 1472.62 rpm。半秒后，转速回到 1500 rpm，Iq 却从 6 A 增至 12.67 A。用转矩平衡解释这两个读数，再用一段 Python 复现实验。"><meta name="theme-color" content="#f9fafb"><title>负载突然增加 5 N·m，转速为什么先降后升？从一次仿真读懂电机机械运动方程 · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/12/14/motor-2026-12-14-load-step/"><meta property="og:title" content="负载突然增加 5 N·m，转速为什么先降后升？从一次仿真读懂电机机械运动方程 · Nero 的札记"><meta property="og:description" content="把负载从 3 N·m 加到 8 N·m，转速在第 31 ms 降到 1472.62 rpm。半秒后，转速回到 1500 rpm，Iq 却从 6 A 增至 12.67 A。用转矩平衡解释这两个读数，再用一段 Python 复现实验。"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/12/14/motor-2026-12-14-load-step/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>负载突然增加 5 N·m，转速为什么先降后升？从一次仿真读懂电机机械运动方程</h1><p class="article-meta"><time datetime="2026-12-14">2026-12-14</time> · <a href="/?category=%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6">电机控制</a> · Nero</p><div class="article-body"><p>把电机的目标转速固定在 1500 rpm，给轴上的负载突然加上 5 N·m。过了半秒再看，转速表还是 1500 rpm。只看这个数字，很容易错过两件事。</p>
+<p>在 MotorControlStudio V1.0 的离线仿真中，<strong>转速在第 31 ms 降到 1472.62 rpm，随后恢复。与此同时，q 轴电流从 6.00 A 增至 12.67 A，并一直维持在新值附近。</strong></p>
+<p>为什么转速能回去，电流却回不去？把实验拆成加载前、加载瞬间和恢复后三个时刻，就能看懂电机的机械运动方程。</p>
+<h2>先算一笔转矩账</h2>
+<p>沿电机正转的方向取正。假设电机与负载刚性连接，折算到电机轴上的总转动惯量 \(J\) 不变。根据角动量定理，合转矩等于角动量的变化率。</p>
+<p>\[
+\sum T=\frac{d(J\omega_m)}{dt}=J\frac{d\omega_m}{dt}
+\]</p>
+<p>在这个实验里，负载阻碍正转，摩擦用与转速成正比的黏性阻力矩近似，于是有</p>
+<p>\[
+\boxed{J\frac{d\omega_m}{dt}=T_e-T_L-B_n n}
+\]</p>
+<p>右边每一项的单位都是 N·m。电磁转矩 \(T_e\) 由电机产生，外部负载转矩 \(T_L\) 和摩擦阻力矩 \(B_n n\) 从中扣除。剩下的是<strong>净转矩</strong>，它决定此刻转速往哪个方向变化。</p>
+<table>
+<thead>
+<tr>
+<th>右边的结果</th>
+<th>正向旋转时会发生什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大于零</td>
+<td>转速上升</td>
+</tr>
+<tr>
+<td>等于零</td>
+<td>此刻角加速度为零，若持续平衡就保持匀速</td>
+</tr>
+<tr>
+<td>小于零</td>
+<td>转速下降，即使电磁转矩仍为正</td>
+</tr>
+</tbody>
+</table>
+<p>左边的 \(J\) 描述改变转速有多难。比如给轴上加一个飞轮，使总惯量翻倍，在相同的净转矩下，角加速度会减半。</p>
+<h3>写代码时容易混淆的两个单位</h3>
+<p>仪表盘习惯显示每分钟多少转，即 \(n\)，单位 rpm。机械方程里的 \(\omega_m\) 用 rad/s。一圈有 \(2\pi\) 弧度，一分钟有 60 秒，所以</p>
+<p>\[
+\omega_m=\frac{2\pi}{60}n
+\]</p>
+<p>教材常把摩擦项写作 \(B_\omega\omega_m\)。项目按 rpm 计算摩擦，两种写法表示同一个阻力矩，但系数必须换算。</p>
+<p>\[
+B_\omega\omega_m=B_n n,\qquad B_\omega=\frac{60}{2\pi}B_n
+\]</p>
+<p>本例取 \(B_n=0.001\ \mathrm{N\,m/rpm}\)，换成按角速度定义的系数就是 \(B_\omega\approx0.009549\ \mathrm{N\,m\,s/rad}\)。用 1500 rpm 验算，两种写法都应得到 1.5 N·m。只替换速度变量、照抄系数，会把摩擦算错约 9.55 倍。</p>
+<h2>加载前，为什么 3 N·m 的负载需要 4.5 N·m？</h2>
+<p>初始转速稳定在 1500 rpm，负载为 3 N·m。此时角加速度为零，方程右边也必须为零。</p>
+<p>\[
+T_e=T_L+B_n n=3+0.001\times1500=4.5\ \mathrm{N\,m}
+\]</p>
+<p>其中 3 N·m 用来拖动负载，还有 1.5 N·m 用来克服摩擦。<strong>匀速要求净转矩为零，电机仍然要出力。</strong></p>
+<p>从功率也能核对。此时机械角速度约为 157.08 rad/s。电磁转矩对应的机械功率约为 706.9 W，其中外部负载得到 471.2 W，模型中的摩擦消耗约 235.6 W。三者相减为零，转子动能保持不变。读上位机上的“机械功率”时，要先确认它用哪个转矩乘了角速度。</p>
+<h2>加载后的第 1 ms，转速会掉多少？</h2>
+<p>把负载从 3 N·m 突然加到 8 N·m。转子有惯量，转速不能在有限转矩作用下瞬间跳变。速度环此刻还没看到转速偏差，电磁转矩仍约为 4.5 N·m。</p>
+<p>\[
+T_{\rm net}=4.5-8-1.5=-5\ \mathrm{N\,m}
+\]</p>
+<p>用项目中的 \(J=0.025\ \mathrm{kg\,m^2}\) 算角加速度：</p>
+<p>\[
+\frac{d\omega_m}{dt}=\frac{-5}{0.025}=-200\ \mathrm{rad/s^2}
+\]</p>
+<p>这是每秒的变化率。要得到 1 ms 内的转速变化，还得乘时间步长、换算成 rpm。</p>
+<p>\[
+\Delta n\approx -200\times0.001\times\frac{60}{2\pi}=-1.91\ \mathrm{rpm}
+\]</p>
+<p>所以第一个机械步结束时，应当读到 <strong>1498.09 rpm</strong>。这一毫秒最适合用来检查代码里有没有漏乘时间步长，或把单位换算写反。</p>
+<h2>第 31 ms，是什么让转速止跌？</h2>
+<p>速度下降后，速度环检测到正误差 \(e=n_{\rm ref}-n\)。比例项立即响应偏差，积分项逐步累积。速度 PI 提高转矩指令，q 轴电流跟着增加，电磁转矩随之上升。</p>
+<p>下表取自同一次仿真。时间从增加负载的瞬间开始计算，表中数值经过四舍五入。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">时刻</th>
+<th style="text-align: right;">转速 rpm</th>
+<th style="text-align: right;">电磁转矩 N·m</th>
+<th style="text-align: right;">q 轴电流 A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">加载前</td>
+<td style="text-align: right;">1500.00</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: right;">6.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 ms</td>
+<td style="text-align: right;">1498.09</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: right;">6.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: right;">1483.53</td>
+<td style="text-align: right;">6.10</td>
+<td style="text-align: right;">8.13</td>
+</tr>
+<tr>
+<td style="text-align: right;">31 ms</td>
+<td style="text-align: right;"><strong>1472.62</strong></td>
+<td style="text-align: right;">9.41</td>
+<td style="text-align: right;">12.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">32 ms</td>
+<td style="text-align: right;">1472.63</td>
+<td style="text-align: right;">9.49</td>
+<td style="text-align: right;">12.65</td>
+</tr>
+<tr>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">1475.96</td>
+<td style="text-align: right;">10.20</td>
+<td style="text-align: right;">13.60</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 ms</td>
+<td style="text-align: right;">1489.28</td>
+<td style="text-align: right;">10.01</td>
+<td style="text-align: right;">13.34</td>
+</tr>
+<tr>
+<td style="text-align: right;">500 ms</td>
+<td style="text-align: right;">1500.00</td>
+<td style="text-align: right;">9.50</td>
+<td style="text-align: right;">12.67</td>
+</tr>
+</tbody>
+</table>
+<p>在最低点附近，总阻力矩约为 \(8+0.001\times1472.62=9.47\ \mathrm{N\,m}\)。第 31 ms 的电磁转矩还略小于它，下一步已经超过它。净转矩由负转正，转速开始回升。</p>
+<p>这里有两个不同的判断条件。</p>
+<ul>
+<li><strong>什么时候开始回升？</strong> 看净转矩何时由负转正。</li>
+<li><strong>什么时候回到目标？</strong> 看实际转速何时重新达到 1500 rpm。</li>
+</ul>
+<p>第 50 ms 时，电磁转矩一度达到 10.20 N·m，超过新稳态所需的 9.50 N·m。多出的转矩让转子重新加速，补回刚才损失的动能。如果控制器只够抵消当下的阻力，转速就会停在较低的值上。</p>
+<h2>恢复稳态后，新增的 6.67 A 去了哪里？</h2>
+<p>本例采用永磁同步电机的简化模型，令 \(i_d=0\)，取转矩常数 \(K_t=0.75\ \mathrm{N\,m/A}\)，于是 \(T_e=K_t i_q\)。</p>
+<p>转速回到 1500 rpm 后，摩擦仍是 1.5 N·m，外部负载却比原来多了 5 N·m。</p>
+<p>\[
+i_{q,\rm before}=\frac{3+1.5}{0.75}=6.00\ \mathrm A
+\]</p>
+<p>\[
+i_{q,\rm after}=\frac{8+1.5}{0.75}\approx12.67\ \mathrm A
+\]</p>
+<p>增加的 6.67 A 正好产生额外的 5 N·m。速度偏差回到零附近时，比例项也趋近于零，但积分项保留了新的输出。在这个没有负载前馈的速度环里，正是这部分输出维持了带载运行。</p>
+<h2>用一段 Python 复现实验</h2>
+<p>下面的代码只依赖 Python 标准库，从加载前的稳态直接开始。它保留了这次实验涉及的速度 PI、一阶电流响应和机械更新，省略了界面、三相采样和本次未触发的限幅逻辑。</p>
+<pre><code class="language-python">from math import exp, pi
+
+dt = 0.001                     # 机械步长，s
+J, Bn, Kt = 0.025, 0.001, 0.75
+kp, ki = 0.15, 2.0
+alpha = 1 - exp(-dt / 0.004)   # 电流响应时间常数 4 ms
+rpm = 1500.0
+iq = 6.0
+integral = 4.5                 # 加载前，积分项已承担稳态转矩
+load = 8.0                     # 从第一步起施加新负载
+
+print(&quot;ms      rpm     Te      Iq&quot;)
+for ms in range(1, 501):
+    error = 1500.0 - rpm
+    command = kp * error + integral
+    integral += ki * error * dt
+
+    iq += alpha * (command / Kt - iq)
+    torque = Kt * iq
+    net = torque - load - Bn * rpm
+    rpm += dt * net / J * 60 / (2 * pi)
+
+    if ms in (1, 10, 31, 32, 50, 100, 500):
+        print(f&quot;{ms:3} {rpm:9.2f} {torque:6.2f} {iq:7.2f}&quot;)
+</code></pre>
+<p>可以只改一个数再跑一次。把 \(J\) 从 0.025 改成 0.050，先猜第 1 ms 会读到多少转。相同的初始净转矩下，跌幅减半，读数应在 <strong>1499.05 rpm</strong> 附近。至于最低点出现在什么时候，还取决于控制器和电流响应，不能直接把 31 ms 翻倍。</p>
+<h2>回到示波器上</h2>
+<p>在 MotorControlStudio 的「实验室」打开实验 03，先看「转速跟踪」，再切换到「转矩与负载」。这组快照在负载变化前保留了 300 ms，所以从窗口左端算，最低转速应出现在约 <strong>331 ms</strong> 处。用两个游标分别标记加载点和最低点，就能量出这 31 ms。</p>
+<p>如果自己记录数据，还要区分时间尺度。这里机械状态每 1 ms 更新一次，三相采样为 20 kSa/s，趋势记录每 20 ms 才写一行。4 对极电机在 1500 rpm 时的电频率是 100 Hz。50 Hz 的趋势记录既难以精确定位转速最低点，也无法还原 100 Hz 的相电流。分析这类瞬态，我会保留示波器窗口的原始采样。</p>
+<p>以上数值来自单向、理想三相平衡的教学仿真。模型用一阶响应近似电流闭环，没有模拟 PWM 开关、磁饱和或采样噪声。31 ms 是这一组参数下的结果。换一台电机，仍然可以先做同样的判断：<strong>看净转矩判断转速正在怎样变化，看稳态的转矩平衡解释电流为什么停在这里。</strong></p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/12/14/motor-2026-12-14-conditional-integration/">较新：电压限幅后的 PI：条件积分与积分抗饱和</a><br><a href="/2026/12/12/math-2026-12-12-integral-equation/">较早：12 月 12 日｜考研数学一短练：变限求导与积分方程</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>

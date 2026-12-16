@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="“个位是 7 的完全平方数都是素数”和“个位是 7 的完全平方数都是合数”，能同时为真吗？从晚餐桌上的一次举手，理解实质蕴含、空真和反例。"><meta name="theme-color" content="#f9fafb"><title>数学里的 implies｜前提为假，为什么整句话为真？ · Nero 的札记</title><link rel="canonical" href="https://n1ro02.github.io/2026/12/16/material-implication/"><meta property="og:title" content="数学里的 implies｜前提为假，为什么整句话为真？ · Nero 的札记"><meta property="og:description" content="“个位是 7 的完全平方数都是素数”和“个位是 7 的完全平方数都是合数”，能同时为真吗？从晚餐桌上的一次举手，理解实质蕴含、空真和反例。"><meta property="og:type" content="article"><meta property="og:url" content="https://n1ro02.github.io/2026/12/16/material-implication/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Nero 的札记" href="/feed.xml"><link rel="stylesheet" href="/assets/blog.css"><script defer src="/assets/blog.js"></script><script>window.MathJax={tex:{inlineMath:[[String.fromCharCode(92)+'(',String.fromCharCode(92)+')']],displayMath:[[String.fromCharCode(92)+'[',String.fromCharCode(92)+']'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><a class="brand" href="/" aria-label="Nero 的札记首页">Nero's wiki</a><span class="header-note">notes &amp; thoughts</span><nav class="nav" aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/archives/">归档</a><a href="/about/">关于</a><button class="theme" type="button" aria-label="切换深色模式">深色</button></nav></header><div class="shell"><div class="document"><main id="main"><article class="article"><a class="back" href="/">返回文章目录</a><h1>数学里的 implies｜前提为假，为什么整句话为真？</h1><p class="article-meta"><time datetime="2026-12-16">2026-12-16</time> · <a href="/?category=%E6%95%B0%E5%AD%A6%E7%AC%94%E8%AE%B0">数学笔记</a> · Nero</p><div class="article-body"><p>下面两句话，哪一句是真的？</p>
+<blockquote><p>甲　个位是 7 的完全平方数都是素数。</p><p>乙　个位是 7 的完全平方数都是合数。</p></blockquote>
+<p>一个正整数当然不可能既是素数又是合数。可在经典逻辑里，<strong>甲和乙同时为真</strong>。要看清其中的道理，先看晚餐桌上的一件小事。</p>
+<h2>男孩也举了手，算违规吗？</h2>
+<p>《普林斯顿数学指南》里有个故事。晚餐桌上，作者的小女儿请所有女孩举手，儿子也故意把手举了起来。他有没有违反这条要求？</p>
+<p>没有。他可以举手，也可以不举。“所有女孩都举手”和“只有女孩才举手”听起来相近，意思却不同。前一句允许男孩举手，后一句才排除了这种可能。</p>
+<p>要判断“所有女孩都举了手”这句话是真是假，可以逐个看餐桌旁的人。记 \(P\) 为“这个人是女孩”，\(Q\) 为“这个人举了手”。英文里的 <em>P implies Q</em> 表示“\(P\) 蕴含 \(Q\)”，也读作“若 \(P\)，则 \(Q\)”，写作 \(P\Rightarrow Q\)。</p>
+<table><thead><tr><th scope="col">是女孩 \(P\)</th><th scope="col">举了手 \(Q\)</th><th scope="col">\(P\Rightarrow Q\)</th></tr></thead><tbody>
+<tr><td>真</td><td>真</td><td>真</td></tr>
+<tr><td>真</td><td>假</td><td><strong>假</strong></td></tr>
+<tr><td>假</td><td>真</td><td>真</td></tr>
+<tr><td>假</td><td>假</td><td>真</td></tr>
+</tbody></table>
+<p>只有第二行的情形能推翻“所有女孩都举了手”。最后两行却让人犹豫。既然规定没提到男孩，为什么要填“真”，而不留空呢？</p>
+<h2>“如果”究竟排除了什么？</h2>
+<p>在经典二值逻辑中，命题的真值只有真和假。表格怎么填，取决于我们怎样定义“如果”。我们把“若 \(P\)，则 \(Q\)”定义为“没有出现 \(P\) 成立而 \(Q\) 不成立的情况”。这就是<strong>实质蕴含</strong>（material implication）。</p>
+\[
+(P\Rightarrow Q)\equiv\neg(P\land\neg Q)
+\]
+<p>这里的 \(\neg\) 表示“非”，\(\land\) 表示“并且”。当 \(P\) 为假，括号里的“\(P\) 成立并且 \(Q\) 不成立”就已经为假。外面再取一次否定，整句话便为真。至于 \(Q\) 本身，仍然可能真，也可能假。</p>
+<p>比如取 \(x=1\)，条件句“若 \(x&gt;5\)，则 \(x&gt;2\)”为真，结论“\(x&gt;2\)”却为假。<strong>条件句为真，并不保证它的结论单独拿出来也为真。</strong></p>
+<p>对任意实数 \(x\)，只要 \(x&gt;5\)，就必有 \(x&gt;2\)。所以 \(x&gt;5\) 是 \(x&gt;2\) 的<strong>充分条件</strong>，而 \(x&gt;2\) 是 \(x&gt;5\) 的<strong>必要条件</strong>。反过来不成立，取 \(x=3\) 就能看出来。</p>
+<p>日常说“如果下雨，地面就会湿”，往往暗示雨水打湿了地面。判断实质蕴含的真假，只需要知道前提与结论各自的真值，无须另找因果关系。</p>
+<h2>先找一个个位是 7 的平方数</h2>
+<p>回到开头。想推翻甲，得找出一个个位是 7、又不是素数的完全平方数。这样的数能找到吗？</p>
+<p>一个整数平方后的个位，只取决于它原来的个位。把 0 到 9 逐个平方，依次得到 0、1、4、9、16、25、36、49、64、81。</p>
+<p>这些数的个位只有 0、1、4、5、6、9。<strong>没有一个完全平方数的个位是 7。</strong>因而甲没有反例，乙也没有反例。这种情形叫作<strong>空真</strong>（vacuous truth）。</p>
+<p>关键在于，“所有满足条件的数都是素数”并没有承诺“至少有一个数满足条件”。</p>
+<h2>用集合看，反例在哪里？</h2>
+<p>在同一个讨论范围内，把满足 \(P\) 的对象放进集合 \(A\)，把满足 \(Q\) 的对象放进集合 \(B\)。说“每个满足 \(P\) 的对象都满足 \(Q\)”，等价于说 \(A\) 是 \(B\) 的子集。</p>
+\[
+A\subseteq B\iff A\setminus B=\varnothing.
+\]
+<p>反例恰好是那些属于 \(A\) 却不属于 \(B\) 的元素，也就是差集 \(A\setminus B\) 中的元素。证明这条蕴含关系，只要证明这个差集为空。</p>
+<p>开头的例子里，\(A\) 本身就是空集。空集是任何集合的子集，自然既是素数集合的子集，也是合数集合的子集。</p>
+<h2>把 7 换成 9</h2>
+<p>现在再判断一次，个位是 9 的完全平方数都是素数吗？都是合数吗？</p>
+<details><summary style="cursor:pointer;color:var(--link)">展开看答案</summary>
+<p>第一句为假。\(9=3^2\) 的个位是 9，却是合数。一个反例就够了。</p>
+<p>第二句为真。个位是 9 的完全平方数至少为 9，可以写成 \(k^2=k\cdot k\)，其中 \(k\) 是不小于 3 的正整数，所以它一定是合数。这里有满足前提的数，因而第二句并非空真。</p>
+</details>
+<p>下次读到“若 \(P\)，则 \(Q\)”，可以先问问自己，<strong>怎样的对象能使前提成立，却让结论落空？</strong></p>
+<p><small>文中的举手故事和甲命题改写自 Timothy Gowers《数学的语言和语法》，收录于<a href="/2026/12/14/princeton-math/">《普林斯顿数学指南》第 1 卷</a>，齐民友译，科学出版社，2014 年。见 I.2 第 3.1 节「逻辑连词」，书中第 19–20 页，合订版 PDF 第 60–61 页。</small></p></div><nav class="post-neighbours" aria-label="前后文章"><a href="/2026/12/15/math-2026-12-15-polar-coordinates/">较早：12 月 15 日｜考研数学一短练：二重积分的换序与极坐标</a></nav></article></main><footer class="footer"><p>© Nero · <a href="/feed.xml">RSS 订阅</a> · <a href="https://github.com/n1ro02">GitHub</a></p><p class="theme-credit">主题参考 <a href="https://jyywiki.cn/GSE/2026/">Yanyan’s Wiki</a> 的简洁排版</p></footer></div></div></body></html>
